@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISSIONpossible — Tech4Study Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090F;
+      --surface: #0E131F;
+      --surface-2: #141B2D;
+      --surface-3: #1B243B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --stem: #06B6D4;
+      --soft: #A855F7;
+      --hybrid: #10B981;
+      --budget: #F59E0B;
+      --danger: #F43F5E;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgba(6, 182, 212, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 0%, rgba(168, 85, 247, 0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    a { color: var(--stem); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--stem); outline-offset: 2px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 99px; }
+
+    /* Utilities */
+    .mono { font-family: var(--font-mono); }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13px;
+      transition: all 0.16s ease; border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; gap: 6px; }
+    .btn-primary { background: var(--stem); color: #041318; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-3); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.06); color: var(--text); }
+    .btn-success { background: var(--hybrid); color: #031A12; }
+    .btn-success:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #FDA4AF; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-budget { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.4); color: #FCD34D; }
+    .btn-budget:hover:not(:disabled) { background: var(--budget); color: #1A1002; }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm);
+      background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--stem); outline: none; }
+    .textarea { resize: vertical; min-height: 76px; }
+    .form-error { font-size: 12px; color: #FDA4AF; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.3); padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card-hover { transition: border-color 0.18s ease, transform 0.18s ease; cursor: pointer; }
+    .card-hover:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-stem { background: rgba(6,182,212,0.12); color: #67E8F9; border-color: rgba(6,182,212,0.3); }
+    .badge-soft { background: rgba(168,85,247,0.12); color: #D8B4FE; border-color: rgba(168,85,247,0.3); }
+    .badge-hybrid { background: rgba(16,185,129,0.12); color: #6EE7B7; border-color: rgba(16,185,129,0.3); }
+    .badge-budget { background: rgba(245,158,11,0.14); color: #FCD34D; border-color: rgba(245,158,11,0.35); }
+    .badge-danger { background: rgba(244,63,94,0.14); color: #FDA4AF; border-color: rgba(244,63,94,0.35); }
+    .badge-neutral { background: rgba(255,255,255,0.06); color: var(--text-muted); border-color: var(--border); }
+
+    /* Grids */
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { padding: 11px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    /* App Shell Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 256px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40;
+      transition: transform 0.22s ease;
+    }
+    .sidebar-brand {
+      height: 60px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--stem), var(--soft));
+      display: flex; align-items: center; justify-content: center; color: #041318;
+    }
+    .sidebar-nav { flex: 1; padding: 14px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .nav-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); padding: 12px 10px 6px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: var(--radius-sm); color: var(--text-muted);
+      font-weight: 500; font-size: 13px; transition: all 0.15s ease; width: 100%; text-align: left;
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active { background: rgba(6, 182, 212, 0.12); color: var(--stem); font-weight: 600; }
+    .nav-count { font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--surface-3); color: var(--text); }
+    .nav-count.alert { background: var(--danger); color: #fff; }
+    .sidebar-footer { padding: 14px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
+    .main-area { flex: 1; margin-left: 256px; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 60px; padding: 0 24px; background: rgba(7, 9, 15, 0.82); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mobile-menu-btn { display: none; padding: 7px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--text); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .budget-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D; font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+    }
+    .page-content { padding: 24px; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 35; }
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-area { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 0 14px; }
+      .page-content { padding: 16px; }
+    }
+
+    /* Landing Page */
+    .landing-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+    .landing-nav {
+      max-width: 1220px; width: 100%; margin: 0 auto; padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .landing-main {
+      max-width: 1220px; width: 100%; margin: 0 auto; padding: 28px 24px 60px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start;
+    }
+    @media (max-width: 960px) { .landing-main { grid-template-columns: 1fr; } }
+
+    .hero-title { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 16px 0; }
+    .hero-gradient { background: linear-gradient(95deg, #F1F5F9 20%, var(--stem) 60%, var(--soft) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* Tabs */
+    .tabs { display: inline-flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn { padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; }
+    .tab-btn.active { background: var(--surface-2); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+    /* Progress bar */
+    .progress-track { width: 100%; height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--stem), var(--soft)); transition: width 0.35s ease; }
+
+    /* Stepper */
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+    .step-item { padding: 10px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); font-size: 11px; text-align: center; color: var(--text-dim); }
+    .step-item.done { border-color: rgba(16,185,129,0.4); color: #6EE7B7; background: rgba(16,185,129,0.08); }
+    .step-item.current { border-color: rgba(6,182,212,0.5); color: #67E8F9; background: rgba(6,182,212,0.1); font-weight: 700; }
+    .step-item.returned { border-color: rgba(244,63,94,0.5); color: #FDA4AF; background: rgba(244,63,94,0.1); font-weight: 700; }
+    @media (max-width: 600px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 5, 10, 0.78); backdrop-filter: blur(6px);
+      z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px;
+      width: 100%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 10px; background: rgba(255,255,255,0.015); }
+
+    /* Toast */
+    .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 10px; max-width: 360px; width: calc(100vw - 40px); pointer-events: none; }
+    .toast {
+      pointer-events: auto; background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--stem); border-radius: 10px; padding: 12px 14px;
+      box-shadow: var(--shadow); display: flex; gap: 10px; align-items: flex-start;
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { border-left-color: var(--hybrid); }
+    .toast.warning { border-left-color: var(--budget); }
+    .toast.danger { border-left-color: var(--danger); }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Review split layout */
+    .review-layout { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 1024px) { .review-layout { grid-template-columns: 1fr; } }
+
+    /* Avatar */
+    .avatar {
+      width: 34px; height: 34px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12px; color: #041318; flex-shrink: 0;
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      cursor: pointer; margin-bottom: 8px;
+    }
+    .check-row input[type="checkbox"] { margin-top: 3px; accent-color: var(--stem); width: 15px; height: 15px; }
+
+    /* Pill selector for multi-select competencies */
+    .comp-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 99px; font-size: 12px; background: var(--bg); border: 1px solid var(--border-strong);
+      cursor: pointer; user-select: none;
+    }
+    .comp-chip.selected { background: rgba(6,182,212,0.16); border-color: var(--stem); color: #67E8F9; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'missionpossible_prod_v2';
+
+      // ==================== INLINE SVG ICONS (ZERO EXTERNAL DEPS) ====================
+      const ICONS = {
+        rocket: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+        dashboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
+        compass: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
+        user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+        shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+        check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+        settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+        layers: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        diagram: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M12 13v2"/></svg>',
+        logout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+        menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+        refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+        alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
+        award: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+        trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        coin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9h3.5a2 2 0 0 1 0 4H9.5V9Zm0 4h4a2 2 0 0 1 0 4H9.5v-4Z"/></svg>',
+        lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        file: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>'
+      };
+
+      const COMPETENCIES = [
+        'Algoritmikus gondolkodás',
+        'Rendszerszemlélet',
+        'AI & Technológia',
+        'Kreativitás',
+        'Csapatmunka',
+        'Kommunikáció',
+        'Szervezőkészség',
+        'Önismeret'
+      ];
+
+      const REWARDS = [
+        { id: 'REW-01', title: '3D Nyomtató Kredit (250g PLA)', desc: 'Saját CAD modell kinyomtatása a Tech4Study Makerspace laborban.', cost: 300 },
+        { id: 'REW-02', title: '1-on-1 Mentorálási Alkalom', desc: '45 perces személyes projekt- vagy karrierkonzultáció választott mentorral.', cost: 250 },
+        { id: 'REW-03', title: 'Tech4Study Hivatalos Oklevél', desc: 'Portfólióba csatolható, hitelesített digitális és nyomtatott kompetencia-igazolás.', cost: 150 },
+        { id: 'REW-04', title: 'Hackathon VIP Jegy', desc: 'Kiemelt részvétel és mentor-támogatás a következő féléves Tech4Study Hackathonon.', cost: 500 }
+      ];
+
+      // ==================== INITIAL REALISTIC HUNGARIAN DATA ====================
+      function createInitialState() {
+        return {
+          currentUserId: null, // null = Landing/Auth képernyő
+          authTab: 'login', // 'login' | 'register'
+          activeView: 'dashboard',
+          mobileMenuOpen: false,
+          selectedReviewSubId: null,
+          mentorFilter: 'pending_review',
+          auditFilter: 'ALL',
+          catalogFilter: {
+            search: '',
+            category: 'ALL',
+            workMode: 'ALL',
+            difficulty: 'ALL',
+            status: 'ALL',
+            sort: 'budget_desc'
+          },
+          categories: [
+            { id: 'STEM', name: 'STEM MISSIONS', subtitle: 'Fedezz fel és alkoss!', color: '#06B6D4', description: 'Természettudományos, informatikai, mérnöki, logikai és AI kihívások.' },
+            { id: 'SOFT', name: 'SOFT SKILL MISSIONS', subtitle: 'Fejlődj és működj együtt!', color: '#A855F7', description: 'Csapatmunka, kommunikáció, kreativitás, önismeret és szervezőkészség.' },
+            { id: 'HYBRID', name: 'HYBRID MISSIONS', subtitle: 'Hozd ki magadból a legtöbbet!', color: '#10B981', description: 'Komplex projektek, ahol a szakmai tudás és a soft skillek egyszerre kellenek.' }
+          ],
+          users: [
+            {
+              id: 'u-stu-1', role: 'student', name: 'Kovács Bence', email: 'bence@tech4study.hu', pass: 'demo123',
+              className: '11/B', bio: 'Érdekel a mesterséges intelligencia, az IoT és a startup terméktervezés.', avatarColor: '#06B6D4',
+              budget: 650, totalEarned: 650, totalSpent: 0, active: true,
+              competencies: {
+                'Algoritmikus gondolkodás': 52, 'Rendszerszemlélet': 48, 'AI & Technológia': 65,
+                'Kreativitás': 58, 'Csapatmunka': 44, 'Kommunikáció': 60, 'Szervezőkészség': 40, 'Önismeret': 45
+              }
+            },
+            {
+              id: 'u-stu-2', role: 'student', name: 'Nagy Eszter', email: 'eszter@tech4study.hu', pass: 'demo123',
+              className: '10/A', bio: 'UI/UX design, fenntarthatóság és közösségi projektek.', avatarColor: '#A855F7',
+              budget: 300, totalEarned: 300, totalSpent: 0, active: true,
+              competencies: {
+                'Algoritmikus gondolkodás': 35, 'Rendszerszemlélet': 42, 'AI & Technológia': 40,
+                'Kreativitás': 68, 'Csapatmunka': 62, 'Kommunikáció': 55, 'Szervezőkészség': 50, 'Önismeret': 48
+              }
+            },
+            {
+              id: 'u-mnt-1', role: 'mentor', name: 'Dr. Szabó Anna', email: 'anna@tech4study.hu', pass: 'demo123',
+              specialty: 'STEM & Hybrid Mentor (AI, Adat, Mérnöki tervezés)', avatarColor: '#06B6D4', active: true
+            },
+            {
+              id: 'u-mnt-2', role: 'mentor', name: 'Tóth Márk', email: 'mark@tech4study.hu', pass: 'demo123',
+              specialty: 'Soft Skill & Hybrid Mentor (Pitch, Csapatdinamika, Startup)', avatarColor: '#A855F7', active: true
+            },
+            {
+              id: 'u-adm-1', role: 'admin', name: 'Rendszergazda', email: 'admin@tech4study.hu', pass: 'admin123',
+              specialty: 'Tech4Study Főadminisztrátor', avatarColor: '#F59E0B', active: true
+            }
+          ],
+          missions: [
+            {
+              id: 'MSN-001', title: 'AI Prompt Engineering Labor', category: 'STEM', difficulty: 'Kezdő', workMode: 'Egyéni',
+              duration: '2–3 óra', budget: 250, mentorId: 'u-mnt-1', active: true,
+              description: 'Tervezz egy 5 lépéses, strukturált prompt-láncolatot, amely egy összetett tananyagból tanulókártyákat és ellenőrző kvízt készít, minimálisra csökkentve a hallucinációkat.',
+              checklist: ['Legalább 5 egymásra épülő prompt megírása', 'Bemeneti és kimeneti példák dokumentálása', 'Hallucináció-szűrő ellenőrző lépés beépítése'],
+              proofMethod: 'Dokumentáció link (Google Docs / GitHub) vagy PDF csatolmány + rövid kritikai értékelés.',
+              competencies: { 'AI & Technológia': 18, 'Algoritmikus gondolkodás': 12, 'Kreativitás': 8 }
+            },
+            {
+              id: 'MSN-002', title: 'Mini Smart-Home Szenzor Logika', category: 'STEM', difficulty: 'Haladó', workMode: 'Páros',
+              duration: '4–5 óra', budget: 400, mentorId: 'u-mnt-1', active: true,
+              description: 'Készítsetek szimulált (Wokwi/Tinkercad) vagy fizikai mikrokontrolleres vezérlést, amely hőmérséklet és fényerő alapján automatikusan szabályozza egy tanterem szellőzését és világítását.',
+              checklist: ['Kapcsolási rajz és szenzor-küszöbértékek meghatározása', 'Működő vezérlőkód (C++ vagy MicroPython)', 'Tesztelés legalább 3 szélsőséges eseten'],
+              proofMethod: 'Szimulátor link + forráskód csatolmány és tesztjegyzőkönyv.',
+              competencies: { 'Rendszerszemlélet': 18, 'Algoritmikus gondolkodás': 15, 'Csapatmunka': 10 }
+            },
+            {
+              id: 'MSN-003', title: 'Algoritmikus Kódfejtő Kihívás', category: 'STEM', difficulty: 'Haladó', workMode: 'Egyéni',
+              duration: '3 óra', budget: 320, mentorId: 'u-mnt-1', active: true,
+              description: 'Implementálj egy klasszikus titkosító és kódfejtő algoritmust (pl. Vigenère + frekvencia-elemzés), majd mérd le a futási idejét különböző szöveghosszakon.',
+              checklist: ['Kódoló és dekódoló függvény hibamentes megvalósítása', 'Frekvencia-elemző modul készítése', 'Időkomplexitás rövid elemzése'],
+              proofMethod: 'GitHub repó link vagy forráskód fájl + futtatási eredmények.',
+              competencies: { 'Algoritmikus gondolkodás': 20, 'Rendszerszemlélet': 12 }
+            },
+            {
+              id: 'MSN-004', title: 'Adatvizualizációs Nyomozás', category: 'STEM', difficulty: 'Kezdő', workMode: 'Páros',
+              duration: '3–4 óra', budget: 300, mentorId: 'u-mnt-1', active: true,
+              description: 'Elemezzetek egy valós nyílt adathalmazt (pl. hazai közlekedés, klíma vagy energiafogyasztás), tisztítsátok meg az adatokat, és készítsetek 3 beszédes vizualizációt.',
+              checklist: ['Hiteles nyílt adathalmaz kiválasztása', 'Adattisztítási lépések leírása', '3 különböző, jól értelmezhető diagram készítése'],
+              proofMethod: 'Elemzési riport link vagy prezentáció fájl a forrás megjelölésével.',
+              competencies: { 'AI & Technológia': 12, 'Rendszerszemlélet': 14, 'Kommunikáció': 10 }
+            },
+            {
+              id: 'MSN-005', title: '60 Másodperces Elevator Pitch', category: 'SOFT', difficulty: 'Kezdő', workMode: 'Egyéni',
+              duration: '1.5–2 óra', budget: 180, mentorId: 'u-mnt-2', active: true,
+              description: 'Mutass be egy saját innovatív ötletet pontosan 60 másodpercben úgy, hogy a hallgatóság azonnal megértse a problémát, a megoldást és az egyedi értéket.',
+              checklist: ['Probléma–Megoldás–Értékajánlat struktúra', 'Időkeret (55–65 mp) pontos tartása', 'Önértékelés a testbeszédről és hanghordozásról'],
+              proofMethod: 'Nem listázott videó link + írott forgatókönyv.',
+              competencies: { 'Kommunikáció': 18, 'Kreativitás': 10, 'Önismeret': 10 }
+            },
+            {
+              id: 'MSN-006', title: 'Csapatretrospektív Moderátor', category: 'SOFT', difficulty: 'Haladó', workMode: 'Csapat',
+              duration: '2–3 óra', budget: 280, mentorId: 'u-mnt-2', active: true,
+              description: 'Tervezzetek és vezessetek le egy 30 perces agilis retrospektív megbeszélést (Start–Stop–Continue módszerrel) egy osztályprojektről, konkrét akciótervvel.',
+              checklist: ['Moderátori forgatókönyv elkészítése', 'Minden csapattag bevonása és visszajelzések rögzítése', 'Legalább 3 mérhető fejlesztési akciópont megfogalmazása'],
+              proofMethod: 'Összefoglaló jegyzőkönyv / Miro tábla link + résztvevői visszajelzés.',
+              competencies: { 'Csapatmunka': 18, 'Szervezőkészség': 16, 'Kommunikáció': 12 }
+            },
+            {
+              id: 'MSN-007', title: 'Kreatív Történetmesélő Workshop', category: 'SOFT', difficulty: 'Kezdő', workMode: 'Páros',
+              duration: '2–3 óra', budget: 220, mentorId: 'u-mnt-2', active: true,
+              description: 'Alakítsatok át egy száraz természettudományos vagy történelmi témát lebilincselő, vizuális történetmesélő (storytelling) bemutatóvá 5–7 diában.',
+              checklist: ['Választott téma szakmai pontosságának ellenőrzése', 'Érzelmi ív és vizuális metaforák használata', 'Tesztelés legalább 2 diáktárs előtt'],
+              proofMethod: 'Prezentáció link/fájl + a tesztelő társak rövid visszajelzése.',
+              competencies: { 'Kreativitás': 18, 'Kommunikáció': 14, 'Csapatmunka': 8 }
+            },
+            {
+              id: 'MSN-008', title: 'Önismereti & Időmenedzsment Audit', category: 'SOFT', difficulty: 'Kezdő', workMode: 'Egyéni',
+              duration: '1 hét (napi 15 perc)', budget: 150, mentorId: 'u-mnt-2', active: true,
+              description: 'Kövesd 5 napon át a tanulási és képernyőidődet, azonosítsd a legnagyobb időrablókat, és alakíts ki egy reális, fenntartható heti fókusztervet.',
+              checklist: ['5 napos időnapló vezetése', '3 fő időrabló és 3 erősség azonosítása', 'Új heti fókuszterv kipróbálása'],
+              proofMethod: 'Összegző táblázat/PDF + őszinte önreflexió.',
+              competencies: { 'Önismeret': 20, 'Szervezőkészség': 15 }
+            },
+            {
+              id: 'MSN-009', title: 'Iskolai Fenntarthatósági Prototípus', category: 'HYBRID', difficulty: 'Pro', workMode: 'Csapat',
+              duration: '6–8 óra', budget: 550, mentorId: 'u-mnt-1', active: true,
+              description: 'Mérjétek fel az iskola egy konkrét környezeti problémáját (energia, papír, szelektív hulladék), és tervezzetek hozzá digitális + közösségi megoldási prototípust.',
+              checklist: ['Valós iskolai adatgyűjtés és probléma-definíció', 'Kattintható vagy fizikai prototípus elkészítése', 'Megtakarítási becslés és bevezetési terv'],
+              proofMethod: 'Projekt-portfólió link + prototípus demó + csapatmunka napló.',
+              competencies: { 'Rendszerszemlélet': 18, 'Csapatmunka': 16, 'Kreativitás': 14, 'Szervezőkészség': 12 }
+            },
+            {
+              id: 'MSN-010', title: 'Startup Ötletverseny & MVP', category: 'HYBRID', difficulty: 'Pro', workMode: 'Csapat',
+              duration: '8 óra', budget: 600, mentorId: 'u-mnt-2', active: true,
+              description: 'Validáljatok egy diákproblémát legalább 8 interjúval, készítsetek Lean Canvas üzleti modellt, egy működő MVP landing oldalt és 3 perces pitch prezentációt.',
+              checklist: ['Minimum 8 felhasználói interjú összefoglalása', 'Kitöltött Lean Canvas modell', 'Működő MVP demó + 3 perces pitch deck'],
+              proofMethod: 'MVP link + Lean Canvas & Pitch Deck csatolmány.',
+              competencies: { 'Kreativitás': 16, 'Kommunikáció': 16, 'Szervezőkészség': 15, 'AI & Technológia': 12 }
+            },
+            {
+              id: 'MSN-011', title: 'Akadálymentes Webes Mikromegoldás', category: 'HYBRID', difficulty: 'Haladó', workMode: 'Páros',
+              duration: '4–5 óra', budget: 450, mentorId: 'u-mnt-1', active: true,
+              description: 'Készítsetek egy hasznos diák-mikroalkalmazást (pl. órarend-tervező, kontraszt-ellenőrző), amely maradéktalanul megfelel a billentyűzetes navigáció és WCAG kontraszt elveknek.',
+              checklist: ['Működő HTML/CSS/JS mikromegoldás', 'Teljes billentyűzetes kezelhetőség és ARIA címkék', 'Legalább 2 felhasználói teszt dokumentálása'],
+              proofMethod: 'Élő demó / GitHub link + akadálymentességi ellenőrzőlista.',
+              competencies: { 'Algoritmikus gondolkodás': 14, 'Rendszerszemlélet': 15, 'Csapatmunka': 12, 'Kreativitás': 12 }
+            },
+            {
+              id: 'MSN-012', title: 'Kiberbiztonsági Tudatossági Kampány', category: 'HYBRID', difficulty: 'Haladó', workMode: 'Csapat',
+              duration: '4–6 óra', budget: 420, mentorId: 'u-mnt-2', active: true,
+              description: 'Készítsetek diákoknak szóló, modern adathalászat- és jelszóbiztonsági mini-kampányt interaktív teszttel és vizuális plakátokkal az iskola számára.',
+              checklist: ['3 valósághű adathalászati példa elemzése', 'Interaktív kvíz vagy infografika sorozat', 'Közösségi megosztási és mérési terv'],
+              proofMethod: 'Kampányanyagok linkje/csatolmánya + kvíz eredmények.',
+              competencies: { 'AI & Technológia': 14, 'Kommunikáció': 16, 'Szervezőkészség': 14, 'Csapatmunka': 12 }
+            }
+          ],
+          submissions: [
+            {
+              id: 'SUB-101', missionId: 'MSN-001', studentId: 'u-stu-1', status: 'approved',
+              teamName: '', teamMembers: '',
+              acceptedAt: '2026-11-18 10:15', submittedAt: '2026-11-20 16:40', reviewedAt: '2026-11-21 09:20',
+              checkedItems: [0, 1, 2],
+              reflection: 'Az 5 lépéses prompt-láncnál a legnagyobb áttörést a szerepkör-kijelölés és a külön ellenőrző prompt hozta meg, így a téves évszámok száma nullára csökkent.',
+              proofUrl: 'https://github.com/bence-dev/ai-prompt-lab',
+              fileName: 'prompt_engineering_riport.pdf', fileSize: '1.2 MB',
+              rewardCredited: true, idempotencyKey: 'TX-MSN-001-u-stu-1',
+              feedbackHistory: [
+                { by: 'Dr. Szabó Anna', at: '2026-11-21 09:20', decision: 'approved', note: 'Példás dokumentáció, a hallucináció-szűrő lépés különösen kreatív és hatékony lett!' }
+              ]
+            },
+            {
+              id: 'SUB-102', missionId: 'MSN-002', studentId: 'u-stu-1', status: 'approved',
+              teamName: 'VoltSpark', teamMembers: 'Kovács Bence, Kiss Dániel (11/B)',
+              acceptedAt: '2026-11-22 14:00', submittedAt: '2026-11-26 19:10', reviewedAt: '2026-11-27 11:05',
+              checkedItems: [0, 1, 2],
+              reflection: 'Wokwi szimulátorban ESP32-vel építettük meg a DHT22 és LDR szenzoros logikát. Hiszterézist is beépítettünk, hogy ne kapcsolgasson folyamatosan a relé.',
+              proofUrl: 'https://wokwi.com/projects/smart-classroom-demo',
+              fileName: 'smart_home_kapcsolas.png', fileSize: '640 KB',
+              rewardCredited: true, idempotencyKey: 'TX-MSN-002-u-stu-1',
+              feedbackHistory: [
+                { by: 'Dr. Szabó Anna', at: '2026-11-27 11:05', decision: 'approved', note: 'A hiszterézis beépítése igazi mérnöki gondolkodásra vall. Gratulálok a csapatnak!' }
+              ]
+            },
+            {
+              id: 'SUB-103', missionId: 'MSN-005', studentId: 'u-stu-1', status: 'returned',
+              teamName: '', teamMembers: '',
+              acceptedAt: '2026-12-01 11:00', submittedAt: '2026-12-03 17:20', reviewedAt: '2026-12-04 10:15',
+              checkedItems: [0, 1, 2],
+              reflection: 'Egy iskolai könyvcsere alkalmazás ötletét mutattam be 60 másodpercben, kiemelve a költségmegtakarítást és a gyors keresést.',
+              proofUrl: 'https://drive.google.com/file/d/bence-pitch-v1',
+              fileName: 'pitch_forgatokonyv_v1.docx', fileSize: '42 KB',
+              rewardCredited: false, idempotencyKey: null,
+              feedbackHistory: [
+                { by: 'Tóth Márk', at: '2026-12-04 10:15', decision: 'returned', note: 'Nagyon jó az alapötlet és a tempó, de a záró felhívás (Call to Action) lemaradt, és a videó 74 másodperces lett. Kérlek vágd 60 másodperc köré és egészítsd ki a zárással!' }
+              ]
+            },
+            {
+              id: 'SUB-104', missionId: 'MSN-003', studentId: 'u-stu-1', status: 'pending_review',
+              teamName: '', teamMembers: '',
+              acceptedAt: '2026-12-04 15:30', submittedAt: '2026-12-08 18:05', reviewedAt: null,
+              checkedItems: [0, 1, 2],
+              reflection: 'Pythonban implementáltam a Vigenère kódolót és egy magyar karaktergyakoriságon alapuló kulcshossz-becslőt. 100k karakteren 0.14 mp alatt fut le.',
+              proofUrl: 'https://github.com/bence-dev/vigenere-breaker',
+              fileName: 'benchmark_eredmenyek.csv', fileSize: '18 KB',
+              rewardCredited: false, idempotencyKey: null,
+              feedbackHistory: []
+            },
+            {
+              id: 'SUB-105', missionId: 'MSN-009', studentId: 'u-stu-1', status: 'in_progress',
+              teamName: 'GreenPulse 11B', teamMembers: 'Kovács Bence, Varga Lilla, Kiss Dániel',
+              acceptedAt: '2026-12-07 09:45', submittedAt: null, reviewedAt: null,
+              checkedItems: [0],
+              reflection: '', proofUrl: '', fileName: '', fileSize: '',
+              rewardCredited: false, idempotencyKey: null,
+              feedbackHistory: []
+            },
+            {
+              id: 'SUB-106', missionId: 'MSN-007', studentId: 'u-stu-2', status: 'pending_review',
+              teamName: 'StoryCraft', teamMembers: 'Nagy Eszter, Molnár Petra (10/A)',
+              acceptedAt: '2026-12-05 13:10', submittedAt: '2026-12-08 14:50', reviewedAt: null,
+              checkedItems: [0, 1, 2],
+              reflection: 'A fotoszintézis folyamatát egy futurisztikus napenergia-gyár történeteként dolgoztuk fel 6 letisztult dián. Két 9-es diáktársunkon teszteltük, mindketten 100%-os kvízt írtak utána.',
+              proofUrl: 'https://www.figma.com/file/storycraft-fotoszintezis',
+              fileName: 'storytelling_teszt_visszajelzes.pdf', fileSize: '890 KB',
+              rewardCredited: false, idempotencyKey: null,
+              feedbackHistory: []
+            }
+          ],
+          ledger: [
+            {
+              id: 'LED-001', studentId: 'u-stu-1', amount: 250, type: 'credit',
+              idempotencyKey: 'TX-MSN-001-u-stu-1',
+              title: 'Küldetés teljesítve: AI Prompt Engineering Labor',
+              category: 'STEM', approver: 'Dr. Szabó Anna', date: '2026-11-21 09:20'
+            },
+            {
+              id: 'LED-002', studentId: 'u-stu-1', amount: 400, type: 'credit',
+              idempotencyKey: 'TX-MSN-002-u-stu-1',
+              title: 'Küldetés teljesítve: Mini Smart-Home Szenzor Logika',
+              category: 'STEM', approver: 'Dr. Szabó Anna', date: '2026-11-27 11:05'
+            },
+            {
+              id: 'LED-003', studentId: 'u-stu-2', amount: 300, type: 'credit',
+              idempotencyKey: 'TX-MSN-004-u-stu-2',
+              title: 'Küldetés teljesítve: Adatvizualizációs Nyomozás',
+              category: 'STEM', approver: 'Dr. Szabó Anna', date: '2026-11-29 15:10'
+            }
+          ],
+          auditLogs: [
+            { id: 'AUD-1', at: '2026-11-21 09:20', actor: 'Dr. Szabó Anna', type: 'BUDGET_CREDIT', detail: 'Jóváírás: +250 B (Kovács Bence) • Kulcs: TX-MSN-001-u-stu-1' },
+            { id: 'AUD-2', at: '2026-11-27 11:05', actor: 'Dr. Szabó Anna', type: 'BUDGET_CREDIT', detail: 'Jóváírás: +400 B (Kovács Bence) • Kulcs: TX-MSN-002-u-stu-1' },
+            { id: 'AUD-3', at: '2026-12-04 10:15', actor: 'Tóth Márk', type: 'SUBMISSION_RETURNED', detail: 'Visszaküldve javításra: MSN-005 (Kovács Bence)' },
+            { id: 'AUD-4', at: '2026-12-08 18:05', actor: 'Kovács Bence', type: 'SUBMISSION_SENT', detail: 'Teljesítés beküldve: MSN-003 (Algoritmikus Kódfejtő Kihívás)' }
+          ]
+        };
+      }
+
+      // ==================== STATE MANAGEMENT ====================
+      let state = loadState();
+      let activeModal = null; // { type: 'mission'|'edit-mission'|'edit-category'|'edit-mentor'|'confirm-reset', id?: string }
+      let tempFileUpload = null; // { name, size }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.missions)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Állapot betöltési hiba:', err);
+        }
+        return createInitialState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Állapot mentési hiba:', err);
+        }
+      }
+
+      // ==================== HELPERS ====================
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function getCurrentUser() {
+        return state.users.find(u => u.id === state.currentUserId) || null;
+      }
+
+      function getUserById(id) {
+        return state.users.find(u => u.id === id) || null;
+      }
+
+      function getMissionById(id) {
+        return state.missions.find(m => m.id === id) || null;
+      }
+
+      function getCategoryById(id) {
+        return state.categories.find(c => c.id === id) || { id, name: id, subtitle: '', color: '#06B6D4', description: '' };
+      }
+
+      function getInitials(name) {
+        return String(name || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('');
+      }
+
+      function getStudentSubmission(studentId, missionId) {
+        return state.submissions.find(s => s.studentId === studentId && s.missionId === missionId) || null;
+      }
+
+      function logAudit(actor, type, detail) {
+        state.auditLogs.unshift({
+          id: 'AUD-' + Date.now().toString(36).toUpperCase(),
+          at: nowStr(),
+          actor,
+          type,
+          detail
+        });
+      }
+
+      function toast(title, msg, variant = 'info') {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = `toast ${variant}`;
+        el.innerHTML = `
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:13px;margin-bottom:2px;">${esc(title)}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${esc(msg)}</div>
+          </div>
+        `;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s';
+          setTimeout(() => el.remove(), 220);
+        }, 3800);
+      }
+
+      function statusBadge(status) {
+        const map = {
+          available: ['Elérhető', 'badge-neutral'],
+          in_progress: ['Folyamatban', 'badge-stem'],
+          pending_review: ['Ellenőrzésre vár', 'badge-budget'],
+          returned: ['Visszaküldve', 'badge-danger'],
+          approved: ['Jóváhagyva', 'badge-hybrid']
+        };
+        const [label, cls] = map[status] || ['Ismeretlen', 'badge-neutral'];
+        return `<span class="badge ${cls}">${label}</span>`;
+      }
+
+      function categoryBadge(catId) {
+        const cat = getCategoryById(catId);
+        const cls = catId === 'STEM' ? 'badge-stem' : catId === 'SOFT' ? 'badge-soft' : catId === 'HYBRID' ? 'badge-hybrid' : '';
+        if (cls) return `<span class="badge ${cls}">${esc(cat.id)}</span>`;
+        return `<span class="badge" style="background:${esc(cat.color)}22;color:${esc(cat.color)};border-color:${esc(cat.color)}55;">${esc(cat.id)}</span>`;
+      }
+
+      function getLevelInfo(totalEarned) {
+        const thresholds = [0, 300, 700, 1200, 1800, 2600, 3600];
+        let level = 1;
+        for (let i = 0; i < thresholds.length; i++) {
+          if (totalEarned >= thresholds[i]) level = i + 1;
+        }
+        const curMin = thresholds[level - 1] || 0;
+        const nextMin = thresholds[level] || (curMin + 1000);
+        const pct = Math.min(100, Math.round(((totalEarned - curMin) / (nextMin - curMin)) * 100));
+        const titles = ['Felfedező', 'Alkotó', 'Innovátor', 'Rendszertervező', 'Tech4Study Mester', 'Legendás Mentor', 'Vízionárius'];
+        return { level, title: titles[level - 1] || 'Innovátor', nextMin, pct };
+      }
+
+      // ==================== IDEMPOTENT BUDGET ENGINE ====================
+      function creditMissionReward(subId, mentorUser, note) {
+        const sub = state.submissions.find(s => s.id === subId);
+        if (!sub) return { ok: false, error: 'A beküldés nem található.' };
+        const mission = getMissionById(sub.missionId);
+        const student = getUserById(sub.studentId);
+        if (!mission || !student) return { ok: false, error: 'Hiányzó küldetés vagy diák adat.' };
+
+        const idempotencyKey = `TX-${mission.id}-${student.id}`;
+        const alreadyInLedger = state.ledger.some(t => t.idempotencyKey === idempotencyKey);
+
+        // Szigorú duplikáció-ellenes (idempotens) ellenőrzés
+        if (sub.rewardCredited || alreadyInLedger) {
+          logAudit(mentorUser.name, 'IDEMPOTENCY_BLOCK', `Dupla jóváírás blokkolva! Kulcs: ${idempotencyKey}`);
+          saveState();
+          return { ok: false, error: `Dupla jóváírás megakadályozva! A(z) ${idempotencyKey} tranzakció már rögzítve van.` };
+        }
+
+        const ts = nowStr();
+        sub.status = 'approved';
+        sub.reviewedAt = ts;
+        sub.rewardCredited = true;
+        sub.idempotencyKey = idempotencyKey;
+        sub.feedbackHistory.push({
+          by: mentorUser.name,
+          at: ts,
+          decision: 'approved',
+          note: note || 'Sikeres teljesítés, gratulálunk!'
+        });
+
+        // Budget jóváírás
+        student.budget += mission.budget;
+        student.totalEarned += mission.budget;
+
+        // Kompetenciák növelése (max 100)
+        if (!student.competencies) student.competencies = {};
+        Object.entries(mission.competencies || {}).forEach(([comp, pts]) => {
+          student.competencies[comp] = Math.min(100, (student.competencies[comp] || 20) + pts);
+        });
+
+        // Főkönyvi bejegyzés
+        state.ledger.unshift({
+          id: 'LED-' + Date.now().toString(36).toUpperCase(),
+          studentId: student.id,
+          amount: mission.budget,
+          type: 'credit',
+          idempotencyKey,
+          title: `Küldetés teljesítve: ${mission.title}`,
+          category: mission.category,
+          approver: mentorUser.name,
+          date: ts
+        });
+
+        logAudit(mentorUser.name, 'BUDGET_CREDIT', `Jóváírás: +${mission.budget} B (${student.name}) • Kulcs: ${idempotencyKey}`);
+        saveState();
+        return { ok: true, idempotencyKey, amount: mission.budget };
+      }
+
+      // ==================== INLINE SVG CHARTS ====================
+      function renderRadarSVG(competencies) {
+        const cx = 160, cy = 155, maxR = 100;
+        const n = COMPETENCIES.length;
+        const step = (Math.PI * 2) / n;
+        let out = '';
+
+        [0.25, 0.5, 0.75, 1].forEach(lvl => {
+          const pts = COMPETENCIES.map((_, i) => {
+            const a = i * step - Math.PI / 2;
+            return `${(cx + maxR * lvl * Math.cos(a)).toFixed(1)},${(cy + maxR * lvl * Math.sin(a)).toFixed(1)}`;
+          }).join(' ');
+          out += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>`;
+        });
+
+        COMPETENCIES.forEach((label, i) => {
+          const a = i * step - Math.PI / 2;
+          const x2 = cx + maxR * Math.cos(a);
+          const y2 = cy + maxR * Math.sin(a);
+          out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`;
+          const lx = cx + (maxR + 24) * Math.cos(a);
+          const ly = cy + (maxR + 18) * Math.sin(a);
+          const shortLbl = label.length > 14 ? label.slice(0, 13) + '…' : label;
+          out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#94A3B8" font-size="9.5" font-weight="600" text-anchor="middle" dominant-baseline="middle">${esc(shortLbl)}</text>`;
+        });
+
+        const dataPts = COMPETENCIES.map((label, i) => {
+          const val = Math.max(5, Math.min(100, (competencies && competencies[label]) || 20));
+          const a = i * step - Math.PI / 2;
+          const r = maxR * (val / 100);
+          return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+        }).join(' ');
+
+        out += `<polygon points="${dataPts}" fill="rgba(6, 182, 212, 0.22)" stroke="#06B6D4" stroke-width="2"/>`;
+
+        COMPETENCIES.forEach((label, i) => {
+          const val = Math.max(5, Math.min(100, (competencies && competencies[label]) || 20));
+          const a = i * step - Math.PI / 2;
+          const r = maxR * (val / 100);
+          out += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="3.8" fill="#A855F7" stroke="#06B6D4" stroke-width="1.5"/>`;
+        });
+
+        return `<svg viewBox="0 0 320 310" style="width:100%;max-width:310px;height:auto;display:block;margin:0 auto;">${out}</svg>`;
+      }
+
+      function renderBudgetDistSVG(studentId) {
+        const credits = state.ledger.filter(t => t.studentId === studentId && t.type === 'credit');
+        const totals = {};
+        let sum = 0;
+        credits.forEach(t => {
+          totals[t.category] = (totals[t.category] || 0) + t.amount;
+          sum += t.amount;
+        });
+        if (sum === 0) {
+          return `<div class="muted" style="text-align:center;padding:24px;font-size:12px;">Még nincs jóváírt Budget tranzakció.</div>`;
+        }
+        const entries = Object.entries(totals);
+        let offset = 0;
+        const r = 42, circ = 2 * Math.PI * r;
+        const slices = entries.map(([catId, val]) => {
+          const cat = getCategoryById(catId);
+          const dash = (val / sum) * circ;
+          const s = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${esc(cat.color)}" stroke-width="14" stroke-dasharray="${dash.toFixed(1)} ${(circ - dash).toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+          offset += dash;
+          return s;
+        }).join('');
+
+        const legend = entries.map(([catId, val]) => {
+          const cat = getCategoryById(catId);
+          const pct = Math.round((val / sum) * 100);
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:6px;">
+            <span style="display:flex;align-items:center;gap:7px;"><span style="width:9px;height:9px;border-radius:99px;background:${esc(cat.color)};display:inline-block;"></span>${esc(cat.id)}</span>
+            <span class="mono" style="font-weight:600;">${val} B (${pct}%)</span>
+          </div>`;
+        }).join('');
+
+        return `
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <svg viewBox="0 0 120 120" width="116" height="116" style="flex-shrink:0;">
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+              ${slices}
+              <text x="60" y="57" fill="#F1F5F9" font-size="13" font-weight="800" text-anchor="middle" class="mono">${sum} B</text>
+              <text x="60" y="71" fill="#94A3B8" font-size="8.5" text-anchor="middle">ÖSSZESEN</text>
+            </svg>
+            <div style="flex:1;min-width:140px;">${legend}</div>
+          </div>
+        `;
+      }
+
+      // ==================== RENDERING: LANDING & AUTH ====================
+      function renderLanding() {
+        const totalMissions = state.missions.filter(m => m.active).length;
+        const totalStudents = state.users.filter(u => u.role === 'student').length;
+        const totalBudgetDistributed = state.ledger.filter(t => t.type === 'credit').reduce((a, b) => a + b.amount, 0);
+        const mentors = state.users.filter(u => u.role === 'mentor' && u.active);
+
+        return `
+          <div class="landing-wrap">
+            <header class="landing-nav">
+              <div class="brand-logo">
+                <div class="brand-mark">${ICONS.rocket}</div>
+                <div>
+                  <div style="font-size:16px;font-weight:800;">MISSIONpossible</div>
+                  <div class="mono dim" style="font-size:10px;letter-spacing:0.08em;">TECH4STUDY PLATFORM</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="btn btn-secondary btn-sm" data-action="open-reset-modal">${ICONS.refresh} Demo visszaállítása</button>
+              </div>
+            </header>
+
+            <main class="landing-main">
+              <div>
+                <span class="badge badge-stem mono">EXPLORE. CREATE. COLLABORATE. LEVEL UP.</span>
+                <h1 class="hero-title">
+                  <span class="hero-gradient">Tanulás küldetésekkel.</span><br/>
+                  Valódi készségek, látható fejlődés.
+                </h1>
+                <p class="muted" style="font-size:15px;max-width:560px;margin-bottom:24px;">
+                  A MISSIONpossible egy gamifikált kompetenciafejlesztő webalkalmazás fiataloknak. Vállalj STEM, Soft Skill és Hybrid kihívásokat egyénileg vagy csapatban, szerezz hitelesített <strong style="color:#FCD34D;">Budget (B)</strong> pontokat, és kövesd a fejlődésedet!
+                </p>
+
+                <!-- Élő statisztikák -->
+                <div class="grid grid-3" style="margin-bottom:24px;">
+                  <div class="card" style="padding:14px;">
+                    <div class="dim mono" style="font-size:11px;">AKTÍV KÜLDETÉSEK</div>
+                    <div class="mono" style="font-size:24px;font-weight:800;color:var(--stem);margin-top:4px;">${totalMissions}</div>
+                  </div>
+                  <div class="card" style="padding:14px;">
+                    <div class="dim mono" style="font-size:11px;">KIOSZTOTT BUDGET</div>
+                    <div class="mono" style="font-size:24px;font-weight:800;color:var(--budget);margin-top:4px;">${totalBudgetDistributed} B</div>
+                  </div>
+                  <div class="card" style="padding:14px;">
+                    <div class="dim mono" style="font-size:11px;">AKTÍV DIÁKOK</div>
+                    <div class="mono" style="font-size:24px;font-weight:800;color:var(--hybrid);margin-top:4px;">${totalStudents}</div>
+                  </div>
+                </div>
+
+                <!-- 3 Küldetéstípus kártya -->
+                <div class="grid grid-3">
+                  ${state.categories.slice(0, 3).map(cat => `
+                    <div class="card" style="padding:16px;border-top:2px solid ${esc(cat.color)};">
+                      <div style="font-weight:700;font-size:13px;color:${esc(cat.color)};margin-bottom:4px;">${esc(cat.name)}</div>
+                      <div style="font-size:12px;font-weight:600;margin-bottom:6px;">${esc(cat.subtitle)}</div>
+                      <p class="muted" style="font-size:12px;">${esc(cat.description)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Jobb oldal: Bejelentkezés / Regisztráció + Gyors Demó Belépés -->
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div class="card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                    <div class="tabs">
+                      <button class="tab-btn ${state.authTab === 'login' ? 'active' : ''}" data-action="set-auth-tab" data-tab="login">Bejelentkezés</button>
+                      <button class="tab-btn ${state.authTab === 'register' ? 'active' : ''}" data-action="set-auth-tab" data-tab="register">Diák Regisztráció</button>
+                    </div>
+                  </div>
+
+                  <div id="auth-error-box" class="form-error hidden"></div>
+
+                  ${state.authTab === 'login' ? `
+                    <form data-action="login-form">
+                      <div class="field">
+                        <label for="login-email">E-mail cím</label>
+                        <input id="login-email" name="email" type="email" class="input" required placeholder="bence@tech4study.hu" value="bence@tech4study.hu" />
+                      </div>
+                      <div class="field">
+                        <label for="login-pass">Jelszó</label>
+                        <input id="login-pass" name="pass" type="password" class="input" required placeholder="••••••" value="demo123" />
+                      </div>
+                      <button type="submit" class="btn btn-primary" style="width:100%;">Belépés a platformra</button>
+                    </form>
+                  ` : `
+                    <form data-action="register-form">
+                      <div class="field">
+                        <label for="reg-name">Teljes név *</label>
+                        <input id="reg-name" name="name" type="text" class="input" required placeholder="pl. Kiss Dóra" />
+                      </div>
+                      <div class="grid grid-2" style="gap:10px;">
+                        <div class="field">
+                          <label for="reg-email">E-mail cím *</label>
+                          <input id="reg-email" name="email" type="email" class="input" required placeholder="dora@iskola.hu" />
+                        </div>
+                        <div class="field">
+                          <label for="reg-class">Osztály / Évfolyam *</label>
+                          <input id="reg-class" name="className" type="text" class="input" required placeholder="pl. 9/B" />
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="reg-pass">Jelszó (min. 6 karakter) *</label>
+                        <input id="reg-pass" name="pass" type="password" class="input" required minlength="6" placeholder="Legalább 6 karakter" />
+                      </div>
+                      <button type="submit" class="btn btn-primary" style="width:100%;">Diák fiók létrehozása és belépés</button>
+                    </form>
+                  `}
+                </div>
+
+                <!-- Gyors Demó Belépés -->
+                <div class="card" style="background:var(--surface-2);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">Gyors Demó Belépés (1 kattintás)</span>
+                    <span class="badge badge-neutral">Prezentációhoz</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <button class="btn btn-secondary" style="justify-content:space-between;" data-action="quick-login" data-id="u-stu-1">
+                      <span>${ICONS.user} Diák: Kovács Bence (11/B)</span>
+                      <span class="badge badge-stem">650 B</span>
+                    </button>
+                    ${mentors.map(m => `
+                      <button class="btn btn-secondary" style="justify-content:space-between;" data-action="quick-login" data-id="${esc(m.id)}">
+                        <span>${ICONS.shield} Mentor: ${esc(m.name)}</span>
+                        <span class="badge badge-soft">Bíráló</span>
+                      </button>
+                    `).join('')}
+                    <button class="btn btn-secondary" style="justify-content:space-between;" data-action="quick-login" data-id="u-adm-1">
+                      <span>${ICONS.settings} Főadmin: Rendszergazda</span>
+                      <span class="badge badge-budget">Teljes jogkör</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        `;
+      }
+
+      // ==================== RENDERING: APP SHELL ====================
+      function getNavItems(user) {
+        if (user.role === 'student') {
+          const returnedCnt = state.submissions.filter(s => s.studentId === user.id && s.status === 'returned').length;
+          return [
+            { id: 'dashboard', label: 'Dashboard', icon: ICONS.dashboard, badge: returnedCnt > 0 ? returnedCnt : null, alert: true },
+            { id: 'catalog', label: 'Küldetéskatalógus', icon: ICONS.compass, badge: state.missions.filter(m => m.active).length },
+            { id: 'budget', label: 'Saját Budget', icon: ICONS.wallet },
+            { id: 'profile', label: 'Kompetenciaprofil', icon: ICONS.award },
+            { id: 'system', label: 'Rendszerterv & Folyamat', icon: ICONS.diagram }
+          ];
+        }
+        if (user.role === 'mentor') {
+          const myMissionIds = state.missions.filter(m => m.mentorId === user.id).map(m => m.id);
+          const pendingCnt = state.submissions.filter(s => myMissionIds.includes(s.missionId) && s.status === 'pending_review').length;
+          return [
+            { id: 'review', label: 'Ellenőrzőfelület', icon: ICONS.shield, badge: pendingCnt > 0 ? pendingCnt : null, alert: true },
+            { id: 'mentor-missions', label: 'Hozzám rendelt küldetések', icon: ICONS.compass, badge: myMissionIds.length },
+            { id: 'system', label: 'Rendszerterv & Folyamat', icon: ICONS.diagram }
+          ];
+        }
+        // Admin
+        return [
+          { id: 'admin-overview', label: 'Rendszeráttekintés & Audit', icon: ICONS.dashboard },
+          { id: 'admin-missions', label: 'Küldetések kezelése', icon: ICONS.compass, badge: state.missions.length },
+          { id: 'admin-categories', label: 'Kategóriák kezelése', icon: ICONS.layers, badge: state.categories.length },
+          { id: 'admin-mentors', label: 'Mentoradminok', icon: ICONS.users, badge: state.users.filter(u => u.role === 'mentor').length },
+          { id: 'system', label: 'Rendszerterv & Folyamat', icon: ICONS.diagram }
+        ];
+      }
+
+      function renderAppShell(user) {
+        const navItems = getNavItems(user);
+        const roleLabels = { student: 'Diák', mentor: 'Mentoradmin', admin: 'Főadmin' };
+
+        let contentHtml = '';
+        if (state.activeView === 'system') contentHtml = renderSystemView();
+        else if (user.role === 'student') {
+          if (state.activeView === 'catalog') contentHtml = renderStudentCatalog(user);
+          else if (state.activeView === 'budget') contentHtml = renderStudentBudget(user);
+          else if (state.activeView === 'profile') contentHtml = renderStudentProfile(user);
+          else contentHtml = renderStudentDashboard(user);
+        } else if (user.role === 'mentor') {
+          if (state.activeView === 'mentor-missions') contentHtml = renderMentorMissions(user);
+          else contentHtml = renderMentorReview(user);
+        } else {
+          if (state.activeView === 'admin-missions') contentHtml = renderAdminMissions();
+          else if (state.activeView === 'admin-categories') contentHtml = renderAdminCategories();
+          else if (state.activeView === 'admin-mentors') contentHtml = renderAdminMentors();
+          else contentHtml = renderAdminOverview();
+        }
+
+        const quickUsers = state.users.filter(u => u.active);
+
+        return `
+          <div class="app-shell">
+            <div class="sidebar-backdrop ${state.mobileMenuOpen ? 'open' : ''}" data-action="close-mobile-menu"></div>
+            <aside class="sidebar ${state.mobileMenuOpen ? 'open' : ''}" aria-label="Főmenü">
+              <div class="sidebar-brand">
+                <div class="brand-logo">
+                  <div class="brand-mark">${ICONS.rocket}</div>
+                  <span>MISSIONpossible</span>
+                </div>
+                <button class="mobile-menu-btn" data-action="close-mobile-menu" aria-label="Menü bezárása">${ICONS.x}</button>
+              </div>
+
+              <nav class="sidebar-nav">
+                <div class="nav-section">${esc(roleLabels[user.role])} menü</div>
+                ${navItems.map(item => `
+                  <button class="nav-item ${state.activeView === item.id ? 'active' : ''}" data-action="navigate" data-view="${esc(item.id)}">
+                    <span class="nav-item-left">${item.icon}<span class="truncate">${esc(item.label)}</span></span>
+                    ${item.badge != null ? `<span class="nav-count ${item.alert ? 'alert' : ''}">${item.badge}</span>` : ''}
+                  </button>
+                `).join('')}
+              </nav>
+
+              <div class="sidebar-footer">
+                <div style="display:flex;align-items:center;gap:10px;padding:6px 4px;">
+                  <div class="avatar" style="background:${esc(user.avatarColor || '#06B6D4')};">${esc(getInitials(user.name))}</div>
+                  <div style="min-width:0;flex:1;">
+                    <div class="truncate" style="font-weight:700;font-size:13px;">${esc(user.name)}</div>
+                    <div class="truncate muted" style="font-size:11px;">${esc(user.role === 'student' ? (user.className || 'Diák') : roleLabels[user.role])}</div>
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="width:100%;" data-action="logout">${ICONS.logout} Kijelentkezés</button>
+              </div>
+            </aside>
+
+            <div class="main-area">
+              <header class="topbar">
+                <div class="topbar-left">
+                  <button class="mobile-menu-btn" data-action="open-mobile-menu" aria-label="Menü megnyitása">${ICONS.menu}</button>
+                  <div style="font-weight:700;font-size:15px;" class="truncate">
+                    ${esc((navItems.find(n => n.id === state.activeView) || navItems[0]).label)}
+                  </div>
+                </div>
+                <div class="topbar-right">
+                  ${user.role === 'student' ? `
+                    <button class="budget-pill" data-action="navigate" data-view="budget" title="Saját Budget megtekintése">
+                      ${ICONS.coin} <span>${user.budget} B</span>
+                    </button>
+                  ` : ''}
+                  <select class="select" style="width:auto;max-width:210px;padding:6px 10px;font-size:12px;" data-action="switch-user-select" aria-label="Gyors fiókváltás">
+                    ${quickUsers.map(u => `<option value="${esc(u.id)}" ${u.id === user.id ? 'selected' : ''}>${esc(roleLabels[u.role])}: ${esc(u.name)}</option>`).join('')}
+                  </select>
+                  <button class="btn btn-ghost btn-sm" data-action="open-reset-modal" title="Demo adatok visszaállítása">${ICONS.refresh}</button>
+                </div>
+              </header>
+
+              <main class="page-content">
+                ${contentHtml}
+              </main>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== 1. STUDENT VIEWS ====================
+      function renderStudentDashboard(user) {
+        const mySubs = state.submissions.filter(s => s.studentId === user.id);
+        const approved = mySubs.filter(s => s.status === 'approved');
+        const pending = mySubs.filter(s => s.status === 'pending_review');
+        const inProgress = mySubs.filter(s => s.status === 'in_progress');
+        const returned = mySubs.filter(s => s.status === 'returned');
+        const lvl = getLevelInfo(user.totalEarned || 0);
+        const recentTx = state.ledger.filter(t => t.studentId === user.id).slice(0, 4);
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <!-- Hero sáv -->
+            <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);">
+              <div>
+                <span class="badge badge-stem mono" style="margin-bottom:8px;">SZINT ${lvl.level} • ${esc(lvl.title.toUpperCase())}</span>
+                <h1 style="font-size:22px;font-weight:800;">Szia, ${esc(user.name)}!</h1>
+                <p class="muted" style="margin-top:4px;font-size:13px;">Készen állsz a következő küldetésre? Minden jóváhagyott teljesítés növeli a Budgetedet és a kompetenciáidat.</p>
+              </div>
+              <div style="min-width:240px;flex:0 1 300px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                  <span class="muted">Következő szint (${lvl.nextMin} B)</span>
+                  <span class="mono" style="color:var(--stem);font-weight:700;">${user.totalEarned || 0} / ${lvl.nextMin} B</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${lvl.pct}%;"></div></div>
+                <div style="margin-top:12px;display:flex;gap:8px;">
+                  <button class="btn btn-primary btn-sm" data-action="navigate" data-view="catalog">${ICONS.compass} Küldetés választása</button>
+                  <button class="btn btn-secondary btn-sm" data-action="navigate" data-view="profile">${ICONS.award} Profilom</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beavatkozást igényel (Visszaküldött küldetés) -->
+            ${returned.length > 0 ? returned.map(sub => {
+              const m = getMissionById(sub.missionId);
+              const lastFb = sub.feedbackHistory[sub.feedbackHistory.length - 1];
+              return `
+                <div class="card" style="border-color:rgba(244,63,94,0.45);background:rgba(244,63,94,0.06);">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:240px;">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                        <span class="badge badge-danger">${ICONS.alert} Beavatkozást igényel • Visszaküldve</span>
+                        <span class="mono dim" style="font-size:11px;">${esc(m ? m.id : '')}</span>
+                      </div>
+                      <div style="font-weight:700;font-size:15px;margin-bottom:4px;">${esc(m ? m.title : 'Küldetés')}</div>
+                      ${lastFb ? `<p style="font-size:13px;color:#FECDD3;"><strong>${esc(lastFb.by)} visszajelzése:</strong> „${esc(lastFb.note)}”</p>` : ''}
+                    </div>
+                    <button class="btn btn-danger btn-sm" data-action="open-mission" data-id="${esc(sub.missionId)}">Javítás és újraküldés</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : ''}
+
+            <!-- KPI Kártyák -->
+            <div class="grid grid-4">
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">AKTUÁLIS BUDGET</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--budget);margin-top:6px;">${user.budget} B</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Összesen szerzett: ${user.totalEarned || 0} B</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">TELJESÍTETT KÜLDETÉS</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--hybrid);margin-top:6px;">${approved.length}</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Hitelesítve & jóváírva</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">FOLYAMATBAN</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--stem);margin-top:6px;">${inProgress.length}</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Beküldésre vár</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">MENTORI BÍRÁLAT ALATT</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--soft);margin-top:6px;">${pending.length}</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Ellenőrzés folyamatban</div>
+              </div>
+            </div>
+
+            <!-- Aktív küldetések & Legutóbbi tranzakciók -->
+            <div class="grid grid-2">
+              <div class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                  <h2 style="font-size:15px;font-weight:700;">Saját küldetéseim</h2>
+                  <button class="btn btn-ghost btn-sm" data-action="navigate" data-view="catalog">Összes →</button>
+                </div>
+                ${mySubs.length === 0 ? `<p class="muted" style="font-size:13px;">Még nem vállaltál küldetést. Nézz szét a katalógusban!</p>` : `
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    ${mySubs.map(sub => {
+                      const m = getMissionById(sub.missionId);
+                      if (!m) return '';
+                      return `
+                        <div class="card-hover" data-action="open-mission" data-id="${esc(m.id)}" style="padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                          <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                              ${categoryBadge(m.category)} ${statusBadge(sub.status)}
+                            </div>
+                            <div class="truncate" style="font-weight:600;font-size:13px;">${esc(m.title)}</div>
+                          </div>
+                          <span class="mono" style="color:var(--budget);font-weight:700;font-size:13px;flex-shrink:0;">+${m.budget} B</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+
+              <div class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                  <h2 style="font-size:15px;font-weight:700;">Legutóbbi Budget tranzakciók</h2>
+                  <button class="btn btn-ghost btn-sm" data-action="navigate" data-view="budget">Főkönyv →</button>
+                </div>
+                ${recentTx.length === 0 ? `<p class="muted" style="font-size:13px;">Még nincs tranzakciód.</p>` : `
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    ${recentTx.map(tx => `
+                      <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                        <div style="min-width:0;">
+                          <div class="truncate" style="font-weight:600;font-size:13px;">${esc(tx.title)}</div>
+                          <div class="dim mono" style="font-size:11px;">${esc(tx.date)} • ${esc(tx.idempotencyKey)}</div>
+                        </div>
+                        <span class="mono" style="font-weight:700;font-size:13px;color:${tx.type === 'credit' ? 'var(--hybrid)' : 'var(--danger)'};flex-shrink:0;">
+                          ${tx.type === 'credit' ? '+' : '-'}${tx.amount} B
+                        </span>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStudentCatalog(user) {
+        const f = state.catalogFilter;
+        const list = state.missions.filter(m => {
+          if (!m.active) return false;
+          const sub = getStudentSubmission(user.id, m.id);
+          const st = sub ? sub.status : 'available';
+          if (f.category !== 'ALL' && m.category !== f.category) return false;
+          if (f.workMode !== 'ALL' && m.workMode !== f.workMode) return false;
+          if (f.difficulty !== 'ALL' && m.difficulty !== f.difficulty) return false;
+          if (f.status !== 'ALL' && st !== f.status) return false;
+          if (f.search) {
+            const q = f.search.toLowerCase();
+            const hit = m.title.toLowerCase().includes(q) || m.description.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
+            if (!hit) return false;
+          }
+          return true;
+        });
+
+        // Rendezés
+        const diffOrder = { 'Kezdő': 1, 'Haladó': 2, 'Pro': 3 };
+        list.sort((a, b) => {
+          if (f.sort === 'budget_desc') return b.budget - a.budget;
+          if (f.sort === 'budget_asc') return a.budget - b.budget;
+          if (f.sort === 'diff_asc') return (diffOrder[a.difficulty] || 0) - (diffOrder[b.difficulty] || 0);
+          return a.title.localeCompare(b.title, 'hu');
+        });
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card" style="padding:16px;">
+              <div class="grid grid-4" style="gap:10px;">
+                <input type="search" class="input" placeholder="Keresés név, kód vagy leírás alapján..." value="${esc(f.search)}" data-action="catalog-filter" data-field="search" />
+                <select class="select" data-action="catalog-filter" data-field="category">
+                  <option value="ALL">Minden kategória</option>
+                  ${state.categories.map(c => `<option value="${esc(c.id)}" ${f.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+                </select>
+                <select class="select" data-action="catalog-filter" data-field="workMode">
+                  <option value="ALL">Minden munkamód</option>
+                  <option value="Egyéni" ${f.workMode === 'Egyéni' ? 'selected' : ''}>Egyéni</option>
+                  <option value="Páros" ${f.workMode === 'Páros' ? 'selected' : ''}>Páros</option>
+                  <option value="Csapat" ${f.workMode === 'Csapat' ? 'selected' : ''}>Csapat</option>
+                </select>
+                <select class="select" data-action="catalog-filter" data-field="sort">
+                  <option value="budget_desc" ${f.sort === 'budget_desc' ? 'selected' : ''}>Rendezés: Budget (csökkenő)</option>
+                  <option value="budget_asc" ${f.sort === 'budget_asc' ? 'selected' : ''}>Rendezés: Budget (növekvő)</option>
+                  <option value="diff_asc" ${f.sort === 'diff_asc' ? 'selected' : ''}>Rendezés: Nehézség</option>
+                  <option value="name_asc" ${f.sort === 'name_asc' ? 'selected' : ''}>Rendezés: Név (A–Z)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select class="select" style="width:auto;padding:6px 10px;font-size:12px;" data-action="catalog-filter" data-field="difficulty">
+                    <option value="ALL">Minden nehézség</option>
+                    <option value="Kezdő" ${f.difficulty === 'Kezdő' ? 'selected' : ''}>Kezdő</option>
+                    <option value="Haladó" ${f.difficulty === 'Haladó' ? 'selected' : ''}>Haladó</option>
+                    <option value="Pro" ${f.difficulty === 'Pro' ? 'selected' : ''}>Pro</option>
+                  </select>
+                  <select class="select" style="width:auto;padding:6px 10px;font-size:12px;" data-action="catalog-filter" data-field="status">
+                    <option value="ALL">Minden státusz</option>
+                    <option value="available" ${f.status === 'available' ? 'selected' : ''}>Elérhető</option>
+                    <option value="in_progress" ${f.status === 'in_progress' ? 'selected' : ''}>Folyamatban</option>
+                    <option value="pending_review" ${f.status === 'pending_review' ? 'selected' : ''}>Ellenőrzésre vár</option>
+                    <option value="returned" ${f.status === 'returned' ? 'selected' : ''}>Visszaküldve</option>
+                    <option value="approved" ${f.status === 'approved' ? 'selected' : ''}>Jóváhagyva</option>
+                  </select>
+                </div>
+                <span class="mono muted" style="font-size:12px;">${list.length} küldetés találat</span>
+              </div>
+            </div>
+
+            ${list.length === 0 ? `
+              <div class="card" style="text-align:center;padding:40px;">
+                <div style="font-weight:700;margin-bottom:6px;">Nincs a szűrőknek megfelelő küldetés</div>
+                <p class="muted" style="font-size:13px;">Módosítsd a szűrési feltételeket!</p>
+              </div>
+            ` : `
+              <div class="grid grid-3">
+                ${list.map(m => {
+                  const sub = getStudentSubmission(user.id, m.id);
+                  const st = sub ? sub.status : 'available';
+                  const mentor = getUserById(m.mentorId);
+                  return `
+                    <article class="card card-hover" data-action="open-mission" data-id="${esc(m.id)}" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                      <div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                          <div style="display:flex;align-items:center;gap:6px;">${categoryBadge(m.category)} <span class="mono dim" style="font-size:11px;">${esc(m.id)}</span></div>
+                          <span class="badge badge-budget mono">+${m.budget} B</span>
+                        </div>
+                        <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">${esc(m.title)}</h3>
+                        <p class="muted" style="font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${esc(m.description)}</p>
+                      </div>
+                      <div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+                          <span class="badge badge-neutral">${esc(m.workMode)}</span>
+                          <span class="badge badge-neutral">${esc(m.difficulty)}</span>
+                          <span class="badge badge-neutral">${esc(m.duration)}</span>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:12px;">
+                          <span class="muted truncate">Mentor: ${esc(mentor ? mentor.name : '—')}</span>
+                          ${statusBadge(st)}
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderStudentBudget(user) {
+        const myTx = state.ledger.filter(t => t.studentId === user.id);
+        return `
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="grid grid-3">
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">ELÉRHETŐ EGYENLEG</div>
+                <div class="mono" style="font-size:30px;font-weight:800;color:var(--budget);margin-top:6px;">${user.budget} B</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Azonnal beváltható a jutalomboltban</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">ÖSSZESEN SZERZETT / ELKÖLTÖTT</div>
+                <div class="mono" style="font-size:20px;font-weight:700;margin-top:10px;">
+                  <span style="color:var(--hybrid);">+${user.totalEarned || 0} B</span>
+                  <span class="dim"> / </span>
+                  <span style="color:var(--danger);">-${user.totalSpent || 0} B</span>
+                </div>
+                <div class="muted" style="font-size:12px;margin-top:6px;">Idempotens főkönyvvel védett egyenleg</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;margin-bottom:8px;">BUDGET ELOSZLÁS KATEGÓRIÁNKÉNT</div>
+                ${renderBudgetDistSVG(user.id)}
+              </div>
+            </div>
+
+            <!-- Jutalombolt -->
+            <div class="card">
+              <div style="margin-bottom:14px;">
+                <h2 style="font-size:16px;font-weight:700;">Tech4Study Jutalombolt (Budget Beváltás)</h2>
+                <p class="muted" style="font-size:12.5px;">Váltsd be a küldetésekkel szerzett Budget pontjaidat valódi szakmai és közösségi jutalmakra.</p>
+              </div>
+              <div class="grid grid-4">
+                ${REWARDS.map(r => {
+                  const canAfford = user.budget >= r.cost;
+                  return `
+                    <div style="padding:16px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                      <div>
+                        <span class="badge badge-budget mono" style="margin-bottom:8px;">${r.cost} B</span>
+                        <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">${esc(r.title)}</div>
+                        <p class="muted" style="font-size:12px;">${esc(r.desc)}</p>
+                      </div>
+                      <button class="btn ${canAfford ? 'btn-budget' : 'btn-secondary'} btn-sm" style="width:100%;" ${canAfford ? '' : 'disabled'} data-action="redeem-reward" data-id="${esc(r.id)}">
+                        ${canAfford ? 'Beváltás' : 'Nincs elég Budget'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Teljes Főkönyv -->
+            <div class="card" style="padding:0;overflow:hidden;">
+              <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                  <h2 style="font-size:15px;font-weight:700;">Budget Tranzakciós Napló (Ledger)</h2>
+                  <p class="muted" style="font-size:12px;">Minden jóváírás egyedi idempotencia-kulccsal rögzítve a kettős jutalmazás ellen.</p>
+                </div>
+                <span class="badge badge-hybrid">${ICONS.lock} Auditált</span>
+              </div>
+              <div class="table-wrap" style="border:none;border-radius:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Dátum</th>
+                      <th>Leírás</th>
+                      <th>Idempotencia kulcs</th>
+                      <th>Jóváhagyó</th>
+                      <th style="text-align:right;">Összeg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${myTx.length === 0 ? `<tr><td colspan="5" class="muted" style="text-align:center;padding:24px;">Még nincs rögzített tranzakció.</td></tr>` : myTx.map(tx => `
+                      <tr>
+                        <td class="mono muted" style="font-size:12px;white-space:nowrap;">${esc(tx.date)}</td>
+                        <td style="font-weight:600;">${esc(tx.title)}</td>
+                        <td class="mono dim" style="font-size:11.5px;">${esc(tx.idempotencyKey)}</td>
+                        <td class="muted">${esc(tx.approver)}</td>
+                        <td class="mono" style="text-align:right;font-weight:700;color:${tx.type === 'credit' ? 'var(--hybrid)' : 'var(--danger)'};">
+                          ${tx.type === 'credit' ? '+' : '-'}${tx.amount} B
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStudentProfile(user) {
+        const comps = user.competencies || {};
+        const sorted = COMPETENCIES.map(c => ({ name: c, val: comps[c] || 20 })).sort((a, b) => b.val - a.val);
+        const topSkill = sorted[0];
+        const growSkill = sorted[sorted.length - 1];
+        const approvedCount = state.submissions.filter(s => s.studentId === user.id && s.status === 'approved').length;
+
+        const badges = [
+          { name: 'Első Küldetés', desc: 'Legalább 1 jóváhagyott küldetés', unlocked: approvedCount >= 1 },
+          { name: 'STEM Felfedező', desc: 'Legalább 2 jóváhagyott küldetés', unlocked: approvedCount >= 2 },
+          { name: '500+ Budget Klub', desc: 'Összesen 500 B megszerzése', unlocked: (user.totalEarned || 0) >= 500 },
+          { name: 'Kompetencia Bajnok', desc: 'Legalább 1 kompetencia 65% felett', unlocked: topSkill.val >= 65 }
+        ];
+
+        return `
+          <div class="grid grid-2" style="align-items:start;">
+            <!-- Kompetencia Radar & Sávok -->
+            <div class="card">
+              <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">8-Dimenziós Kompetenciaprofil</h2>
+              <p class="muted" style="font-size:12px;margin-bottom:16px;">Minden jóváhagyott küldetés automatikusan növeli a hozzá tartozó kompetenciákat.</p>
+
+              ${renderRadarSVG(comps)}
+
+              <div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:12.5px;">
+                <div style="margin-bottom:4px;"><strong style="color:var(--hybrid);">Kiemelkedő erősséged:</strong> ${esc(topSkill.name)} (${topSkill.val}%)</div>
+                <div><strong style="color:var(--stem);">Fejlődési javaslat:</strong> Vállalj olyan küldetést, amely fejleszti a(z) <strong>${esc(growSkill.name)}</strong> (${growSkill.val}%) területet!</div>
+              </div>
+
+              <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+                ${COMPETENCIES.map(c => {
+                  const val = comps[c] || 20;
+                  return `
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                        <span>${esc(c)}</span>
+                        <span class="mono" style="color:var(--stem);font-weight:600;">${val}%</span>
+                      </div>
+                      <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${val}%;"></div></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Jobb oldal: Jelvények & Profil szerkesztése -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="card">
+                <h2 style="font-size:15px;font-weight:700;margin-bottom:12px;">Jelvények (Badges)</h2>
+                <div class="grid grid-2" style="gap:10px;">
+                  ${badges.map(b => `
+                    <div style="padding:12px;border-radius:10px;background:var(--bg);border:1px solid ${b.unlocked ? 'rgba(16,185,129,0.4)' : 'var(--border)'};opacity:${b.unlocked ? '1' : '0.5'};">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                        <span style="font-weight:700;font-size:13px;">${esc(b.name)}</span>
+                        <span class="badge ${b.unlocked ? 'badge-hybrid' : 'badge-neutral'}">${b.unlocked ? 'Aktív' : 'Zárolt'}</span>
+                      </div>
+                      <div class="muted" style="font-size:11.5px;">${esc(b.desc)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 style="font-size:15px;font-weight:700;margin-bottom:14px;">Saját profil szerkesztése</h2>
+                <form data-action="save-profile">
+                  <div class="field">
+                    <label for="prof-name">Teljes név *</label>
+                    <input id="prof-name" name="name" class="input" required value="${esc(user.name)}" />
+                  </div>
+                  <div class="grid grid-2" style="gap:10px;">
+                    <div class="field">
+                      <label for="prof-class">Osztály *</label>
+                      <input id="prof-class" name="className" class="input" required value="${esc(user.className || '')}" />
+                    </div>
+                    <div class="field">
+                      <label for="prof-color">Avatar szín</label>
+                      <select id="prof-color" name="avatarColor" class="select">
+                        <option value="#06B6D4" ${user.avatarColor === '#06B6D4' ? 'selected' : ''}>Ciánkék (STEM)</option>
+                        <option value="#A855F7" ${user.avatarColor === '#A855F7' ? 'selected' : ''}>Lila (Soft Skill)</option>
+                        <option value="#10B981" ${user.avatarColor === '#10B981' ? 'selected' : ''}>Smaragdzöld (Hybrid)</option>
+                        <option value="#F59E0B" ${user.avatarColor === '#F59E0B' ? 'selected' : ''}>Arany (Budget)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="prof-bio">Bemutatkozás (Bio)</label>
+                    <textarea id="prof-bio" name="bio" class="textarea">${esc(user.bio || '')}</textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Profil mentése</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== 2. MENTORADMIN VIEWS ====================
+      function renderMentorReview(user) {
+        const myMissionIds = state.missions.filter(m => m.mentorId === user.id).map(m => m.id);
+        const allMySubs = state.submissions.filter(s => myMissionIds.includes(s.missionId) && s.status !== 'in_progress');
+        const filtered = allMySubs.filter(s => state.mentorFilter === 'ALL' ? true : s.status === state.mentorFilter);
+
+        let selected = filtered.find(s => s.id === state.selectedReviewSubId) || filtered[0] || null;
+        if (selected) state.selectedReviewSubId = selected.id;
+
+        const counts = {
+          pending_review: allMySubs.filter(s => s.status === 'pending_review').length,
+          returned: allMySubs.filter(s => s.status === 'returned').length,
+          approved: allMySubs.filter(s => s.status === 'approved').length,
+          ALL: allMySubs.length
+        };
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div class="tabs">
+                <button class="tab-btn ${state.mentorFilter === 'pending_review' ? 'active' : ''}" data-action="mentor-filter" data-val="pending_review">Ellenőrzésre vár (${counts.pending_review})</button>
+                <button class="tab-btn ${state.mentorFilter === 'returned' ? 'active' : ''}" data-action="mentor-filter" data-val="returned">Visszaküldve (${counts.returned})</button>
+                <button class="tab-btn ${state.mentorFilter === 'approved' ? 'active' : ''}" data-action="mentor-filter" data-val="approved">Jóváhagyva (${counts.approved})</button>
+                <button class="tab-btn ${state.mentorFilter === 'ALL' ? 'active' : ''}" data-action="mentor-filter" data-val="ALL">Összes (${counts.ALL})</button>
+              </div>
+              <span class="muted" style="font-size:12px;">Szakterület: ${esc(user.specialty || 'Mentoradmin')}</span>
+            </div>
+
+            <div class="review-layout">
+              <!-- Bal lista -->
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${filtered.length === 0 ? `
+                  <div class="card" style="text-align:center;padding:30px;">
+                    <div style="font-weight:600;margin-bottom:4px;">Nincs beküldés ebben a nézetben</div>
+                    <p class="muted" style="font-size:12px;">Válts másik fülre a többi beküldés megtekintéséhez.</p>
+                  </div>
+                ` : filtered.map(sub => {
+                  const m = getMissionById(sub.missionId);
+                  const stu = getUserById(sub.studentId);
+                  const isSel = selected && selected.id === sub.id;
+                  return `
+                    <div class="card card-hover" data-action="select-review" data-id="${esc(sub.id)}" style="padding:14px;border-color:${isSel ? 'var(--stem)' : 'var(--border)'};background:${isSel ? 'var(--surface-2)' : 'var(--surface)'};">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                        ${statusBadge(sub.status)}
+                        <span class="mono" style="color:var(--budget);font-weight:700;font-size:12px;">+${m ? m.budget : 0} B</span>
+                      </div>
+                      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">${esc(m ? m.title : 'Küldetés')}</div>
+                      <div class="muted" style="font-size:12px;">${esc(stu ? stu.name : 'Diák')} (${esc(stu ? stu.className : '')}) • ${esc(sub.submittedAt || '')}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Jobb bírálati panel -->
+              <div>
+                ${!selected ? `
+                  <div class="card" style="text-align:center;padding:48px;">
+                    <div class="muted">Válassz ki egy beküldést a bal oldali listából az ellenőrzéshez.</div>
+                  </div>
+                ` : (() => {
+                  const m = getMissionById(selected.missionId);
+                  const stu = getUserById(selected.studentId);
+                  return `
+                    <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);">
+                        <div>
+                          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            ${categoryBadge(m.category)} ${statusBadge(selected.status)} <span class="mono dim" style="font-size:11px;">${esc(m.id)}</span>
+                          </div>
+                          <h2 style="font-size:18px;font-weight:800;">${esc(m.title)}</h2>
+                          <div class="muted" style="font-size:12.5px;margin-top:4px;">
+                            Beküldő: <strong style="color:var(--text);">${esc(stu.name)}</strong> (${esc(stu.className || 'Diák')}) • Beküldve: ${esc(selected.submittedAt)}
+                          </div>
+                          ${selected.teamName ? `<div style="font-size:12px;color:var(--stem);margin-top:4px;">Csapat: <strong>${esc(selected.teamName)}</strong> (${esc(selected.teamMembers)})</div>` : ''}
+                        </div>
+                        <div style="text-align:right;">
+                          <div class="dim mono" style="font-size:10px;">JÓVÁÍRHATÓ BUDGET</div>
+                          <div class="mono" style="font-size:22px;font-weight:800;color:var(--budget);">+${m.budget} B</div>
+                        </div>
+                      </div>
+
+                      <!-- Beküldött anyagok -->
+                      <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div>
+                          <div class="dim mono" style="font-size:11px;margin-bottom:4px;">DIÁK LEÍRÁSA ÉS REFLEXIÓJA</div>
+                          <div style="padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:13px;">${esc(selected.reflection)}</div>
+                        </div>
+
+                        <div class="grid grid-2" style="gap:10px;">
+                          <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
+                            <div class="dim mono" style="font-size:10px;margin-bottom:4px;">CSATOLT LINK</div>
+                            ${selected.proofUrl ? `<a href="${esc(selected.proofUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;word-break:break-all;">${esc(selected.proofUrl)}</a>` : '<span class="dim" style="font-size:12px;">Nincs megadva</span>'}
+                          </div>
+                          <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
+                            <div class="dim mono" style="font-size:10px;margin-bottom:4px;">CSATOLT FÁJL</div>
+                            ${selected.fileName ? `<div style="font-size:12.5px;display:flex;align-items:center;gap:6px;">${ICONS.file} <span>${esc(selected.fileName)} (${esc(selected.fileSize)})</span></div>` : '<span class="dim" style="font-size:12px;">Nincs csatolt fájl</span>'}
+                          </div>
+                        </div>
+
+                        <div>
+                          <div class="dim mono" style="font-size:11px;margin-bottom:6px;">TELJESÍTÉSI FELTÉTELEK (${(selected.checkedItems || []).length}/${m.checklist.length} kipipálva)</div>
+                          ${m.checklist.map((item, idx) => `
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:4px;color:${(selected.checkedItems || []).includes(idx) ? '#6EE7B7' : 'var(--text-dim)'};">
+                              ${ICONS.check} <span>${esc(item)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+
+                      <!-- Előzmények -->
+                      ${selected.feedbackHistory.length > 0 ? `
+                        <div>
+                          <div class="dim mono" style="font-size:11px;margin-bottom:6px;">BÍRÁLATI ELŐZMÉNYEK</div>
+                          ${selected.feedbackHistory.map(fb => `
+                            <div style="padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);margin-bottom:6px;font-size:12px;">
+                              <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                                <strong>${esc(fb.by)}</strong>
+                                <span class="dim mono">${esc(fb.at)}</span>
+                              </div>
+                              <div class="muted">${esc(fb.note)}</div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+
+                      <!-- Bírálati űrlap -->
+                      ${selected.status === 'pending_review' ? `
+                        <form data-action="mentor-decision" data-id="${esc(selected.id)}" style="padding-top:14px;border-top:1px solid var(--border);">
+                          <div id="mentor-form-error" class="form-error hidden"></div>
+                          <div class="field">
+                            <label for="mentor-note">Mentori visszajelzés (visszaküldésnél kötelező)</label>
+                            <textarea id="mentor-note" name="note" class="textarea" placeholder="Írd meg a dicséretet vagy a javítandó pontokat..."></textarea>
+                          </div>
+                          <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+                            <button type="submit" name="decision" value="returned" class="btn btn-danger">Visszaküldés javításra</button>
+                            <button type="submit" name="decision" value="approved" class="btn btn-success">${ICONS.check} Jóváhagyás és +${m.budget} B jóváírása</button>
+                          </div>
+                        </form>
+                      ` : `
+                        <div style="padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                          <span class="muted" style="font-size:12.5px;">
+                            ${selected.status === 'approved' ? `Lezárva és jóváírva • Idempotencia kulcs: <code class="mono" style="color:var(--hybrid);">${esc(selected.idempotencyKey)}</code>` : 'A diák javítására és újraküldésére vár.'}
+                          </span>
+                          ${selected.status === 'approved' ? `<button class="btn btn-secondary btn-sm" data-action="test-idempotency" data-id="${esc(selected.id)}">${ICONS.lock} Dupla jóváírás tesztelése</button>` : ''}
+                        </div>
+                      `}
+                    </div>
+                  `;
+                })()}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMentorMissions(user) {
+        const myMissions = state.missions.filter(m => m.mentorId === user.id);
+        return `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kód</th>
+                  <th>Küldetés neve</th>
+                  <th>Kategória</th>
+                  <th>Munkamód</th>
+                  <th>Budget</th>
+                  <th>Aktív / Folyamatban</th>
+                  <th>Teljesítve</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myMissions.length === 0 ? `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">Nincs hozzád rendelt küldetés.</td></tr>` : myMissions.map(m => {
+                  const activeCnt = state.submissions.filter(s => s.missionId === m.id && s.status !== 'approved').length;
+                  const doneCnt = state.submissions.filter(s => s.missionId === m.id && s.status === 'approved').length;
+                  return `
+                    <tr>
+                      <td class="mono dim">${esc(m.id)}</td>
+                      <td style="font-weight:600;">${esc(m.title)}</td>
+                      <td>${categoryBadge(m.category)}</td>
+                      <td>${esc(m.workMode)}</td>
+                      <td class="mono" style="color:var(--budget);font-weight:700;">${m.budget} B</td>
+                      <td class="mono">${activeCnt}</td>
+                      <td class="mono" style="color:var(--hybrid);font-weight:700;">${doneCnt}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // ==================== 3. SUPER ADMIN VIEWS ====================
+      function renderAdminOverview() {
+        const totalStudents = state.users.filter(u => u.role === 'student').length;
+        const totalMentors = state.users.filter(u => u.role === 'mentor' && u.active).length;
+        const totalBudget = state.ledger.filter(t => t.type === 'credit').reduce((a, b) => a + b.amount, 0);
+        const pendingSubs = state.submissions.filter(s => s.status === 'pending_review').length;
+        const logs = state.auditLogs.filter(l => state.auditFilter === 'ALL' ? true : l.type === state.auditFilter);
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="grid grid-4">
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">AKTÍV KÜLDETÉSEK</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--stem);margin-top:6px;">${state.missions.filter(m => m.active).length} / ${state.missions.length}</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">KIOSZTOTT BUDGET</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--budget);margin-top:6px;">${totalBudget} B</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">BÍRÁLATRA VÁR</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--danger);margin-top:6px;">${pendingSubs}</div>
+              </div>
+              <div class="card">
+                <div class="dim mono" style="font-size:11px;">DIÁKOK / MENTOROK</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--hybrid);margin-top:6px;">${totalStudents} / ${totalMentors}</div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:0;overflow:hidden;">
+              <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <h2 style="font-size:15px;font-weight:700;">Rendszerszintű Biztonsági & Működési Audit Napló</h2>
+                  <p class="muted" style="font-size:12px;">Minden kritikus művelet, jóváírás és idempotencia-védelem naplózva.</p>
+                </div>
+                <select class="select" style="width:auto;padding:6px 10px;font-size:12px;" data-action="audit-filter">
+                  <option value="ALL" ${state.auditFilter === 'ALL' ? 'selected' : ''}>Minden esemény</option>
+                  <option value="BUDGET_CREDIT" ${state.auditFilter === 'BUDGET_CREDIT' ? 'selected' : ''}>Budget jóváírás</option>
+                  <option value="IDEMPOTENCY_BLOCK" ${state.auditFilter === 'IDEMPOTENCY_BLOCK' ? 'selected' : ''}>Idempotencia blokk</option>
+                  <option value="ADMIN_CHANGE" ${state.auditFilter === 'ADMIN_CHANGE' ? 'selected' : ''}>Admin módosítás</option>
+                </select>
+              </div>
+              <div class="table-wrap" style="border:none;border-radius:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Időpont</th>
+                      <th>Típus</th>
+                      <th>Felhasználó</th>
+                      <th>Részletek</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${logs.map(l => `
+                      <tr>
+                        <td class="mono dim" style="font-size:12px;white-space:nowrap;">${esc(l.at)}</td>
+                        <td><span class="badge ${l.type === 'IDEMPOTENCY_BLOCK' ? 'badge-danger' : l.type === 'BUDGET_CREDIT' ? 'badge-hybrid' : 'badge-neutral'} mono">${esc(l.type)}</span></td>
+                        <td style="font-weight:600;">${esc(l.actor)}</td>
+                        <td class="muted">${esc(l.detail)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminMissions() {
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 style="font-size:16px;font-weight:700;">Küldetések kezelése (Teljes CRUD)</h2>
+                <p class="muted" style="font-size:12.5px;">Új küldetések létrehozása, Budget módosítás és mentor hozzárendelés újraprogramozás nélkül.</p>
+              </div>
+              <button class="btn btn-primary" data-action="open-mission-editor">${ICONS.plus} Új küldetés létrehozása</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kód</th>
+                    <th>Név</th>
+                    <th>Kategória</th>
+                    <th>Budget</th>
+                    <th>Kijelölt Mentor</th>
+                    <th>Állapot</th>
+                    <th style="text-align:right;">Műveletek</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.missions.map(m => {
+                    const mentor = getUserById(m.mentorId);
+                    return `
+                      <tr>
+                        <td class="mono dim">${esc(m.id)}</td>
+                        <td style="font-weight:600;">${esc(m.title)}</td>
+                        <td>${categoryBadge(m.category)}</td>
+                        <td class="mono" style="color:var(--budget);font-weight:700;">${m.budget} B</td>
+                        <td class="muted">${esc(mentor ? mentor.name : '—')}</td>
+                        <td><span class="badge ${m.active ? 'badge-hybrid' : 'badge-neutral'}">${m.active ? 'Aktív' : 'Archivált'}</span></td>
+                        <td style="text-align:right;white-space:nowrap;">
+                          <button class="btn btn-ghost btn-sm" data-action="open-mission-editor" data-id="${esc(m.id)}" title="Szerkesztés">${ICONS.edit}</button>
+                          <button class="btn btn-ghost btn-sm" data-action="toggle-mission-active" data-id="${esc(m.id)}">${m.active ? 'Archivál' : 'Aktivál'}</button>
+                          <button class="btn btn-ghost btn-sm" style="color:#FDA4AF;" data-action="delete-mission" data-id="${esc(m.id)}" title="Törlés">${ICONS.trash}</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminCategories() {
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 style="font-size:16px;font-weight:700;">Küldetéskategóriák kezelése</h2>
+                <p class="muted" style="font-size:12.5px;">Az újonnan felvett kategóriák azonnal megjelennek a katalógusban és a küldetés-szerkesztőben.</p>
+              </div>
+              <button class="btn btn-primary" data-action="open-category-editor">${ICONS.plus} Új kategória</button>
+            </div>
+
+            <div class="grid grid-3">
+              ${state.categories.map(c => {
+                const count = state.missions.filter(m => m.category === c.id).length;
+                return `
+                  <div class="card" style="border-top:3px solid ${esc(c.color)};display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                    <div>
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                        <span class="mono" style="font-weight:700;color:${esc(c.color)};">${esc(c.id)}</span>
+                        <span class="badge badge-neutral">${count} küldetés</span>
+                      </div>
+                      <div style="font-weight:700;font-size:15px;">${esc(c.name)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);margin:4px 0 8px;">${esc(c.subtitle)}</div>
+                      <p class="dim" style="font-size:12px;">${esc(c.description)}</p>
+                    </div>
+                    <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+                      <button class="btn btn-secondary btn-sm" data-action="open-category-editor" data-id="${esc(c.id)}">${ICONS.edit} Szerkesztés</button>
+                      <button class="btn btn-danger btn-sm" data-action="delete-category" data-id="${esc(c.id)}">${ICONS.trash} Törlés</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminMentors() {
+        const mentors = state.users.filter(u => u.role === 'mentor');
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 style="font-size:16px;font-weight:700;">Mentoradminok kezelése</h2>
+                <p class="muted" style="font-size:12.5px;">Új mentor hozzáadása esetén azonnal kijelölhető küldetésekhez és beléphet a rendszerbe.</p>
+              </div>
+              <button class="btn btn-primary" data-action="open-mentor-editor">${ICONS.plus} Új mentoradmin</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Név</th>
+                    <th>E-mail</th>
+                    <th>Szakterület</th>
+                    <th>Küldetések</th>
+                    <th>Státusz</th>
+                    <th style="text-align:right;">Műveletek</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${mentors.map(m => {
+                    const cnt = state.missions.filter(ms => ms.mentorId === m.id).length;
+                    return `
+                      <tr>
+                        <td style="font-weight:600;">${esc(m.name)}</td>
+                        <td class="mono muted" style="font-size:12px;">${esc(m.email)}</td>
+                        <td class="muted">${esc(m.specialty || '—')}</td>
+                        <td class="mono">${cnt} db</td>
+                        <td><span class="badge ${m.active ? 'badge-hybrid' : 'badge-danger'}">${m.active ? 'Aktív' : 'Inaktív'}</span></td>
+                        <td style="text-align:right;white-space:nowrap;">
+                          <button class="btn btn-ghost btn-sm" data-action="open-mentor-editor" data-id="${esc(m.id)}">${ICONS.edit}</button>
+                          <button class="btn btn-ghost btn-sm" data-action="toggle-mentor-active" data-id="${esc(m.id)}">${m.active ? 'Deaktivál' : 'Aktivál'}</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== 4. SYSTEM ARCHITECTURE & FLOWCHART ====================
+      function renderSystemView() {
+        return `
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <span class="badge badge-stem mono" style="margin-bottom:8px;">MISSION 03 • RENDSZERVÁZLAT & FOLYAMATÁBRA</span>
+              <h2 style="font-size:18px;font-weight:800;margin-bottom:6px;">Küldetés teljes életútja & Idempotens Budget folyamat</h2>
+              <p class="muted" style="font-size:13px;margin-bottom:18px;">A folyamatábra bemutatja, hogyan jut el egy küldetés a meghirdetéstől a hitelesített Budget jóváírásig dupla jutalmazás nélkül.</p>
+
+              <div style="overflow-x:auto;padding:10px 0;">
+                <svg viewBox="0 0 920 210" style="width:100%;min-width:680px;height:auto;display:block;">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+                    </marker>
+                    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Nodes -->
+                  <g transform="translate(10,30)">
+                    <rect width="130" height="72" rx="10" fill="#141B2D" stroke="#F59E0B" stroke-width="1.5"/>
+                    <text x="65" y="28" fill="#FCD34D" font-size="11" font-weight="700" text-anchor="middle">1. MEGHIRDETÉS</text>
+                    <text x="65" y="47" fill="#94A3B8" font-size="10" text-anchor="middle">Főadmin létrehozza</text>
+                    <text x="65" y="61" fill="#94A3B8" font-size="10" text-anchor="middle">+ Mentor & Budget</text>
+                  </g>
+                  <line x1="140" y1="66" x2="168" y2="66" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                  <g transform="translate(172,30)">
+                    <rect width="130" height="72" rx="10" fill="#141B2D" stroke="#06B6D4" stroke-width="1.5"/>
+                    <text x="65" y="28" fill="#67E8F9" font-size="11" font-weight="700" text-anchor="middle">2. VÁLLALÁS</text>
+                    <text x="65" y="47" fill="#94A3B8" font-size="10" text-anchor="middle">Diák / Csapat</text>
+                    <text x="65" y="61" fill="#94A3B8" font-size="10" text-anchor="middle">státusz: in_progress</text>
+                  </g>
+                  <line x1="302" y1="66" x2="330" y2="66" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                  <g transform="translate(334,30)">
+                    <rect width="130" height="72" rx="10" fill="#141B2D" stroke="#06B6D4" stroke-width="1.5"/>
+                    <text x="65" y="28" fill="#67E8F9" font-size="11" font-weight="700" text-anchor="middle">3. IGAZOLÁS</text>
+                    <text x="65" y="47" fill="#94A3B8" font-size="10" text-anchor="middle">Checklist + Reflexió</text>
+                    <text x="65" y="61" fill="#94A3B8" font-size="10" text-anchor="middle">+ Link / Fájl</text>
+                  </g>
+                  <line x1="464" y1="66" x2="492" y2="66" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                  <g transform="translate(496,30)">
+                    <rect width="130" height="72" rx="10" fill="#141B2D" stroke="#A855F7" stroke-width="1.5"/>
+                    <text x="65" y="28" fill="#D8B4FE" font-size="11" font-weight="700" text-anchor="middle">4. BÍRÁLAT</text>
+                    <text x="65" y="47" fill="#94A3B8" font-size="10" text-anchor="middle">Mentor ellenőrzi</text>
+                    <text x="65" y="61" fill="#94A3B8" font-size="10" text-anchor="middle">Jóváhagy / Visszaküld</text>
+                  </g>
+                  <line x1="626" y1="66" x2="654" y2="66" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                  <!-- Return loop -->
+                  <path d="M 561 102 L 561 155 L 399 155 L 399 106" fill="none" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+                  <text x="480" y="172" fill="#FDA4AF" font-size="10.5" font-weight="600" text-anchor="middle">Visszaküldés javításra (kötelező indoklással)</text>
+
+                  <g transform="translate(658,30)">
+                    <rect width="115" height="72" rx="10" fill="#141B2D" stroke="#F59E0B" stroke-width="1.5"/>
+                    <text x="57" y="28" fill="#FCD34D" font-size="10.5" font-weight="700" text-anchor="middle">5. IDEMPOTENCIA</text>
+                    <text x="57" y="47" fill="#94A3B8" font-size="9.5" text-anchor="middle">TX-MSN-STU</text>
+                    <text x="57" y="61" fill="#94A3B8" font-size="9.5" text-anchor="middle">Dupla zár check</text>
+                  </g>
+                  <line x1="773" y1="66" x2="796" y2="66" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                  <g transform="translate(800,30)">
+                    <rect width="112" height="72" rx="10" fill="#141B2D" stroke="#10B981" stroke-width="1.5"/>
+                    <text x="56" y="28" fill="#6EE7B7" font-size="10.5" font-weight="700" text-anchor="middle">6. JÓVÁÍRÁS</text>
+                    <text x="56" y="47" fill="#94A3B8" font-size="9.5" text-anchor="middle">+Budget (B)</text>
+                    <text x="56" y="61" fill="#94A3B8" font-size="9.5" text-anchor="middle">+Kompetencia XP</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <!-- RBAC Mátrix -->
+              <div class="card" style="padding:0;overflow:hidden;">
+                <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+                  <h3 style="font-size:15px;font-weight:700;">Jogosultsági mátrix (RBAC)</h3>
+                </div>
+                <div class="table-wrap" style="border:none;border-radius:0;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Funkció</th>
+                        <th style="text-align:center;">Diák</th>
+                        <th style="text-align:center;">Mentor</th>
+                        <th style="text-align:center;">Főadmin</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Küldetések böngészése & vállalása</td><td style="text-align:center;color:var(--hybrid);">Igen</td><td style="text-align:center;" class="dim">Olvasás</td><td style="text-align:center;" class="dim">Olvasás</td></tr>
+                      <tr><td>Teljesítés igazolása & Budget beváltás</td><td style="text-align:center;color:var(--hybrid);">Igen</td><td style="text-align:center;color:var(--danger);">Nem</td><td style="text-align:center;color:var(--danger);">Nem</td></tr>
+                      <tr><td>Beküldések bírálata & Budget jóváírás</td><td style="text-align:center;color:var(--danger);">Nem</td><td style="text-align:center;color:var(--hybrid);">Saját</td><td style="text-align:center;" class="dim">Audit</td></tr>
+                      <tr><td>Küldetések, Kategóriák, Mentorok CRUD</td><td style="text-align:center;color:var(--danger);">Nem</td><td style="text-align:center;color:var(--danger);">Nem</td><td style="text-align:center;color:var(--hybrid);">Teljes</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Adatmodell & Idempotencia -->
+              <div class="card">
+                <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Adatmodell (ERD) & Kettős jutalmazás elleni védelem</h3>
+                <div class="grid grid-2" style="gap:8px;margin-bottom:14px;font-size:11.5px;">
+                  <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><strong style="color:var(--stem);">Users</strong><br/><span class="muted">id, role, email, budget, competencies</span></div>
+                  <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><strong style="color:var(--soft);">Missions</strong><br/><span class="muted">id, category, budget, mentorId, checklist</span></div>
+                  <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><strong style="color:var(--hybrid);">Submissions</strong><br/><span class="muted">id, missionId, studentId, status, rewardCredited</span></div>
+                  <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><strong style="color:var(--budget);">BudgetLedger</strong><br/><span class="muted">id, idempotencyKey (UNIQUE), amount, date</span></div>
+                </div>
+                <p class="muted" style="font-size:12.5px;">
+                  <strong>Kettős jutalmazás megelőzése:</strong> Minden jóváhagyáskor determinisztikus kulcs (<code class="mono" style="color:var(--budget);">TX-{missionId}-{studentId}</code>) generálódik. A motor csak akkor írja jóvá a Budgetet, ha a beküldés <code class="mono">rewardCredited === false</code> ÉS a kulcs még nem szerepel a főkönyvben.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== MODALS ====================
+      function renderModal() {
+        const root = document.getElementById('modal-root');
+        if (!activeModal) { root.innerHTML = ''; return; }
+
+        if (activeModal.type === 'confirm-reset') {
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="close-modal-backdrop">
+              <div class="modal-box" style="max-width:440px;">
+                <div class="modal-header">
+                  <h3 style="font-size:15px;font-weight:700;">Demo adatok visszaállítása</h3>
+                  <button class="btn btn-ghost btn-sm" data-action="close-modal">${ICONS.x}</button>
+                </div>
+                <div class="modal-body">
+                  <p class="muted" style="font-size:13px;">Biztosan visszaállítod az alkalmazást az alapértelmezett demó állapotra? Minden saját módosítás törlődik.</p>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-secondary" data-action="close-modal">Mégse</button>
+                  <button class="btn btn-danger" data-action="confirm-reset-demo">Igen, visszaállítom</button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeModal.type === 'mission') {
+          const m = getMissionById(activeModal.id);
+          const user = getCurrentUser();
+          if (!m || !user) { root.innerHTML = ''; return; }
+          const sub = getStudentSubmission(user.id, m.id);
+          const st = sub ? sub.status : 'available';
+          const mentor = getUserById(m.mentorId);
+          const isTeam = m.workMode === 'Páros' || m.workMode === 'Csapat';
+
+          const stepClass = (idx) => {
+            if (st === 'approved') return 'done';
+            if (st === 'returned') return idx === 2 ? 'returned' : idx < 2 ? 'done' : '';
+            if (st === 'pending_review') return idx === 2 ? 'current' : idx < 2 ? 'done' : '';
+            if (st === 'in_progress') return idx === 1 ? 'current' : idx === 0 ? 'done' : '';
+            return idx === 0 ? 'current' : '';
+          };
+
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="close-modal-backdrop">
+              <div class="modal-box">
+                <div class="modal-header">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                      ${categoryBadge(m.category)} ${statusBadge(st)} <span class="mono dim" style="font-size:11px;">${esc(m.id)}</span>
+                    </div>
+                    <h2 style="font-size:17px;font-weight:800;">${esc(m.title)}</h2>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-action="close-modal" aria-label="Bezárás">${ICONS.x}</button>
+                </div>
+
+                <div class="modal-body" style="display:flex;flex-direction:column;gap:16px;">
+                  <!-- Életút Stepper -->
+                  <div class="stepper">
+                    <div class="step-item ${stepClass(0)}">1. Elérhető</div>
+                    <div class="step-item ${stepClass(1)}">2. Folyamatban</div>
+                    <div class="step-item ${stepClass(2)}">${st === 'returned' ? '3. Visszaküldve' : '3. Bírálat alatt'}</div>
+                    <div class="step-item ${stepClass(3)}">4. Jóváhagyva</div>
+                  </div>
+
+                  <!-- Meta -->
+                  <div class="grid grid-4" style="gap:8px;">
+                    <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><div class="dim mono" style="font-size:10px;">BUDGET</div><div class="mono" style="font-weight:800;color:var(--budget);">+${m.budget} B</div></div>
+                    <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><div class="dim mono" style="font-size:10px;">MUNKAMÓD</div><div style="font-weight:600;">${esc(m.workMode)}</div></div>
+                    <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><div class="dim mono" style="font-size:10px;">IDŐIGÉNY</div><div style="font-weight:600;">${esc(m.duration)}</div></div>
+                    <div style="padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);"><div class="dim mono" style="font-size:10px;">MENTOR</div><div style="font-weight:600;" class="truncate">${esc(mentor ? mentor.name : '—')}</div></div>
+                  </div>
+
+                  <div>
+                    <div class="dim mono" style="font-size:11px;margin-bottom:4px;">FELADAT LEÍRÁSA</div>
+                    <p style="font-size:13px;color:var(--text-muted);">${esc(m.description)}</p>
+                  </div>
+
+                  <div>
+                    <div class="dim mono" style="font-size:11px;margin-bottom:4px;">IGAZOLÁS MÓDJA</div>
+                    <p style="font-size:12.5px;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);">${esc(m.proofMethod)}</p>
+                  </div>
+
+                  <div>
+                    <div class="dim mono" style="font-size:11px;margin-bottom:6px;">FEJLESZTETT KOMPETENCIÁK</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${Object.entries(m.competencies || {}).map(([k, v]) => `<span class="badge badge-soft">${esc(k)} +${v}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Mentori visszajelzések ha vannak -->
+                  ${sub && sub.feedbackHistory.length > 0 ? `
+                    <div>
+                      <div class="dim mono" style="font-size:11px;margin-bottom:6px;">MENTORI VISSZAJELZÉSEK</div>
+                      ${sub.feedbackHistory.map(fb => `
+                        <div style="padding:10px 12px;border-radius:8px;background:${fb.decision === 'returned' ? 'rgba(244,63,94,0.1)' : 'rgba(16,185,129,0.1)'};border:1px solid ${fb.decision === 'returned' ? 'rgba(244,63,94,0.35)' : 'rgba(16,185,129,0.35)'};margin-bottom:6px;font-size:12.5px;">
+                          <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><strong>${esc(fb.by)}</strong><span class="mono dim">${esc(fb.at)}</span></div>
+                          <div>${esc(fb.note)}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+
+                  <!-- VÁLLALÁS VAGY BEKÜLDÉS ŰRLAP -->
+                  ${user.role === 'student' && st === 'available' ? `
+                    <form data-action="accept-mission" data-id="${esc(m.id)}" style="padding-top:12px;border-top:1px solid var(--border);">
+                      <div id="mission-modal-error" class="form-error hidden"></div>
+                      ${isTeam ? `
+                        <div class="grid grid-2" style="gap:10px;">
+                          <div class="field">
+                            <label>Csapatnév *</label>
+                            <input name="teamName" class="input" required placeholder="pl. CyberFox" />
+                          </div>
+                          <div class="field">
+                            <label>Csapattársak nevei *</label>
+                            <input name="teamMembers" class="input" required placeholder="pl. Kiss Anna, Nagy Peti" />
+                          </div>
+                        </div>
+                      ` : ''}
+                      <button type="submit" class="btn btn-primary" style="width:100%;">${ICONS.rocket} Küldetés vállalása</button>
+                    </form>
+                  ` : ''}
+
+                  ${user.role === 'student' && (st === 'in_progress' || st === 'returned') ? `
+                    <form data-action="submit-mission" data-id="${esc(sub.id)}" style="padding-top:12px;border-top:1px solid var(--border);">
+                      <div id="mission-modal-error" class="form-error hidden"></div>
+                      <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">${st === 'returned' ? 'Javított teljesítés újraküldése' : 'Teljesítés igazolásának beküldése'}</div>
+
+                      <div class="field">
+                        <label>Kötelező teljesítési feltételek (mindegyiket pipáld ki!)</label>
+                        ${m.checklist.map((item, idx) => `
+                          <label class="check-row">
+                            <input type="checkbox" name="chk" value="${idx}" ${(sub.checkedItems || []).includes(idx) ? 'checked' : ''} />
+                            <span style="font-size:12.5px;">${esc(item)}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+
+                      <div class="field">
+                        <label>Megoldás leírása és önreflexió (min. 20 karakter) *</label>
+                        <textarea name="reflection" class="textarea" required minlength="20" placeholder="Írd le röviden, hogyan oldottad meg a küldetést és mit tanultál belőle...">${esc(sub.reflection || '')}</textarea>
+                      </div>
+
+                      <div class="grid grid-2" style="gap:10px;">
+                        <div class="field">
+                          <label>Megoldás / Demo / GitHub URL (opcionális)</label>
+                          <input type="url" name="proofUrl" class="input" placeholder="https://..." value="${esc(sub.proofUrl || '')}" />
+                        </div>
+                        <div class="field">
+                          <label>Fájl csatolása (PDF, kép, ZIP stb.)</label>
+                          <input type="file" class="input" style="padding:6px;" data-action="file-select" />
+                          ${(tempFileUpload || sub.fileName) ? `<div class="muted" style="font-size:11px;margin-top:4px;">Csatolva: ${esc(tempFileUpload ? tempFileUpload.name : sub.fileName)} (${esc(tempFileUpload ? tempFileUpload.size : sub.fileSize)})</div>` : ''}
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-primary" style="width:100%;">Teljesítés beküldése mentori ellenőrzésre</button>
+                    </form>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeModal.type === 'edit-mission') {
+          const m = activeModal.id ? getMissionById(activeModal.id) : null;
+          const mentors = state.users.filter(u => u.role === 'mentor' && u.active);
+          const selectedComps = m ? Object.keys(m.competencies || {}) : ['Algoritmikus gondolkodás', 'Kreativitás'];
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="close-modal-backdrop">
+              <div class="modal-box">
+                <div class="modal-header">
+                  <h3 style="font-size:16px;font-weight:700;">${m ? 'Küldetés szerkesztése' : 'Új küldetés létrehozása'}</h3>
+                  <button class="btn btn-ghost btn-sm" data-action="close-modal">${ICONS.x}</button>
+                </div>
+                <form data-action="save-mission" data-id="${esc(m ? m.id : '')}">
+                  <div class="modal-body">
+                    <div id="admin-modal-error" class="form-error hidden"></div>
+                    <div class="field">
+                      <label>Küldetés neve *</label>
+                      <input name="title" class="input" required value="${esc(m ? m.title : '')}" placeholder="pl. Okos iskola IoT projekt" />
+                    </div>
+                    <div class="grid grid-3" style="gap:10px;">
+                      <div class="field">
+                        <label>Kategória *</label>
+                        <select name="category" class="select">
+                          ${state.categories.map(c => `<option value="${esc(c.id)}" ${m && m.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label>Nehézség *</label>
+                        <select name="difficulty" class="select">
+                          ${['Kezdő', 'Haladó', 'Pro'].map(d => `<option value="${d}" ${m && m.difficulty === d ? 'selected' : ''}>${d}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label>Munkamód *</label>
+                        <select name="workMode" class="select">
+                          ${['Egyéni', 'Páros', 'Csapat'].map(w => `<option value="${w}" ${m && m.workMode === w ? 'selected' : ''}>${w}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-3" style="gap:10px;">
+                      <div class="field">
+                        <label>Budget (B) *</label>
+                        <input name="budget" type="number" min="50" max="5000" step="10" class="input mono" required value="${m ? m.budget : 300}" />
+                      </div>
+                      <div class="field">
+                        <label>Várható időigény *</label>
+                        <input name="duration" class="input" required value="${esc(m ? m.duration : '3–4 óra')}" />
+                      </div>
+                      <div class="field">
+                        <label>Kijelölt Mentor *</label>
+                        <select name="mentorId" class="select">
+                          ${mentors.map(mn => `<option value="${esc(mn.id)}" ${m && m.mentorId === mn.id ? 'selected' : ''}>${esc(mn.name)}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>Részletes leírás *</label>
+                      <textarea name="description" class="textarea" required>${esc(m ? m.description : '')}</textarea>
+                    </div>
+                    <div class="field">
+                      <label>Teljesítési feltételek (soronként egy pont) *</label>
+                      <textarea name="checklist" class="textarea" required placeholder="1. feltétel&#10;2. feltétel">${esc(m ? m.checklist.join('\n') : '')}</textarea>
+                    </div>
+                    <div class="field">
+                      <label>Igazolás módja *</label>
+                      <input name="proofMethod" class="input" required value="${esc(m ? m.proofMethod : '')}" placeholder="pl. GitHub link + rövid dokumentáció" />
+                    </div>
+                    <div class="field">
+                      <label>Fejlesztett kompetenciák (+15 pont / kiválasztott)</label>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${COMPETENCIES.map(c => `
+                          <label class="comp-chip ${selectedComps.includes(c) ? 'selected' : ''}">
+                            <input type="checkbox" name="comp" value="${esc(c)}" ${selectedComps.includes(c) ? 'checked' : ''} style="display:none;" data-action="toggle-comp-chip" />
+                            <span>${esc(c)}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-action="close-modal">Mégse</button>
+                    <button type="submit" class="btn btn-primary">Küldetés mentése</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeModal.type === 'edit-category') {
+          const c = activeModal.id ? getCategoryById(activeModal.id) : null;
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="close-modal-backdrop">
+              <div class="modal-box" style="max-width:480px;">
+                <div class="modal-header">
+                  <h3 style="font-size:15px;font-weight:700;">${c ? 'Kategória szerkesztése' : 'Új kategória létrehozása'}</h3>
+                  <button class="btn btn-ghost btn-sm" data-action="close-modal">${ICONS.x}</button>
+                </div>
+                <form data-action="save-category" data-id="${esc(c ? c.id : '')}">
+                  <div class="modal-body">
+                    <div class="grid grid-2" style="gap:10px;">
+                      <div class="field">
+                        <label>Kód (pl. GREEN) *</label>
+                        <input name="code" class="input mono" required ${c ? 'readonly' : ''} value="${esc(c ? c.id : '')}" placeholder="GREEN" />
+                      </div>
+                      <div class="field">
+                        <label>Szín</label>
+                        <input name="color" type="color" class="input" style="height:38px;padding:3px;" value="${esc(c ? c.color : '#06B6D4')}" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label>Kategória neve *</label>
+                      <input name="name" class="input" required value="${esc(c ? c.name : '')}" placeholder="pl. GREENTECH MISSIONS" />
+                    </div>
+                    <div class="field">
+                      <label>Alcím</label>
+                      <input name="subtitle" class="input" value="${esc(c ? c.subtitle : '')}" placeholder="pl. Fenntartható jövő!" />
+                    </div>
+                    <div class="field">
+                      <label>Leírás</label>
+                      <textarea name="description" class="textarea">${esc(c ? c.description : '')}</textarea>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-action="close-modal">Mégse</button>
+                    <button type="submit" class="btn btn-primary">Mentés</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeModal.type === 'edit-mentor') {
+          const m = activeModal.id ? getUserById(activeModal.id) : null;
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="close-modal-backdrop">
+              <div class="modal-box" style="max-width:480px;">
+                <div class="modal-header">
+                  <h3 style="font-size:15px;font-weight:700;">${m ? 'Mentoradmin szerkesztése' : 'Új mentoradmin felvétele'}</h3>
+                  <button class="btn btn-ghost btn-sm" data-action="close-modal">${ICONS.x}</button>
+                </div>
+                <form data-action="save-mentor" data-id="${esc(m ? m.id : '')}">
+                  <div class="modal-body">
+                    <div id="admin-modal-error" class="form-error hidden"></div>
+                    <div class="field">
+                      <label>Teljes név *</label>
+                      <input name="name" class="input" required value="${esc(m ? m.name : '')}" placeholder="pl. Dr. Varga Gábor" />
+                    </div>
+                    <div class="field">
+                      <label>E-mail cím *</label>
+                      <input name="email" type="email" class="input" required value="${esc(m ? m.email : '')}" placeholder="gabor@tech4study.hu" />
+                    </div>
+                    <div class="field">
+                      <label>Szakterület *</label>
+                      <input name="specialty" class="input" required value="${esc(m ? m.specialty : '')}" placeholder="pl. Robotika & IoT Mentor" />
+                    </div>
+                    <div class="field">
+                      <label>Jelszó ${m ? '(hagyd üresen, ha nem változik)' : '*'}</label>
+                      <input name="pass" type="password" class="input" ${m ? '' : 'required minlength="6"'} placeholder="Min. 6 karakter" />
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-action="close-modal">Mégse</button>
+                    <button type="submit" class="btn btn-primary">Mentor mentése</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // ==================== MAIN RENDER ====================
+      function render() {
+        const app = document.getElementById('app');
+        const user = getCurrentUser();
+        if (!user) {
+          app.innerHTML = renderLanding();
+        } else {
+          app.innerHTML = renderAppShell(user);
+        }
+        renderModal();
+      }
+
+      function defaultViewForRole(role) {
+        if (role === 'student') return 'dashboard';
+        if (role === 'mentor') return 'review';
+        return 'admin-overview';
+      }
+
+      // ==================== CENTRALIZED EVENT DELEGATION ====================
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'set-auth-tab') {
+          state.authTab = el.dataset.tab;
+          render();
+        } else if (action === 'quick-login') {
+          const u = getUserById(el.dataset.id);
+          if (u && u.active) {
+            state.currentUserId = u.id;
+            state.activeView = defaultViewForRole(u.role);
+            saveState();
+            render();
+            toast('Sikeres belépés', `Üdvözlünk, ${u.name}!`, 'success');
+          }
+        } else if (action === 'logout') {
+          state.currentUserId = null;
+          state.mobileMenuOpen = false;
+          saveState();
+          render();
+        } else if (action === 'navigate') {
+          state.activeView = el.dataset.view;
+          state.mobileMenuOpen = false;
+          saveState();
+          render();
+        } else if (action === 'open-mobile-menu') {
+          state.mobileMenuOpen = true;
+          render();
+        } else if (action === 'close-mobile-menu') {
+          state.mobileMenuOpen = false;
+          render();
+        } else if (action === 'open-mission') {
+          tempFileUpload = null;
+          activeModal = { type: 'mission', id: el.dataset.id };
+          renderModal();
+        } else if (action === 'close-modal') {
+          activeModal = null;
+          tempFileUpload = null;
+          renderModal();
+        } else if (action === 'close-modal-backdrop') {
+          if (e.target === el) {
+            activeModal = null;
+            tempFileUpload = null;
+            renderModal();
+          }
+        } else if (action === 'open-reset-modal') {
+          activeModal = { type: 'confirm-reset' };
+          renderModal();
+        } else if (action === 'confirm-reset-demo') {
+          state = createInitialState();
+          activeModal = null;
+          saveState();
+          render();
+          toast('Visszaállítva', 'A demó adatok alaphelyzetbe álltak.', 'info');
+        } else if (action === 'redeem-reward') {
+          const user = getCurrentUser();
+          const r = REWARDS.find(x => x.id === el.dataset.id);
+          if (!user || !r) return;
+          if (user.budget < r.cost) {
+            toast('Nincs elég Budget', `Ehhez a jutalomhoz ${r.cost} B szükséges.`, 'danger');
+            return;
+          }
+          user.budget -= r.cost;
+          user.totalSpent = (user.totalSpent || 0) + r.cost;
+          const key = `REDEEM-${r.id}-${Date.now().toString(36).toUpperCase()}`;
+          state.ledger.unshift({
+            id: 'LED-' + Date.now().toString(36).toUpperCase(),
+            studentId: user.id, amount: r.cost, type: 'debit',
+            idempotencyKey: key, title: `Beváltás: ${r.title}`,
+            category: 'REWARD', approver: 'Tech4Study Bolt', date: nowStr()
+          });
+          logAudit(user.name, 'BUDGET_REDEEM', `Beváltva: ${r.title} (-${r.cost} B)`);
+          saveState();
+          render();
+          toast('Sikeres beváltás!', `${r.title} (-${r.cost} B)`, 'success');
+        } else if (action === 'mentor-filter') {
+          state.mentorFilter = el.dataset.val;
+          state.selectedReviewSubId = null;
+          render();
+        } else if (action === 'select-review') {
+          state.selectedReviewSubId = el.dataset.id;
+          render();
+        } else if (action === 'test-idempotency') {
+          const user = getCurrentUser();
+          const res = creditMissionReward(el.dataset.id, user, 'Dupla teszt');
+          if (!res.ok) {
+            toast('Idempotencia védelem aktív!', res.error, 'warning');
+            render();
+          }
+        } else if (action === 'open-mission-editor') {
+          activeModal = { type: 'edit-mission', id: el.dataset.id || null };
+          renderModal();
+        } else if (action === 'toggle-mission-active') {
+          const m = getMissionById(el.dataset.id);
+          if (m) {
+            m.active = !m.active;
+            logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Küldetés ${m.active ? 'aktiválva' : 'archiválva'}: ${m.id}`);
+            saveState();
+            render();
+          }
+        } else if (action === 'delete-mission') {
+          const id = el.dataset.id;
+          state.missions = state.missions.filter(m => m.id !== id);
+          logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Küldetés törölve: ${id}`);
+          saveState();
+          render();
+          toast('Törölve', `A(z) ${id} küldetés eltávolítva.`, 'info');
+        } else if (action === 'open-category-editor') {
+          activeModal = { type: 'edit-category', id: el.dataset.id || null };
+          renderModal();
+        } else if (action === 'delete-category') {
+          const id = el.dataset.id;
+          const used = state.missions.some(m => m.category === id);
+          if (used) {
+            toast('Nem törölhető', 'Ehhez a kategóriához még tartozik küldetés!', 'danger');
+            return;
+          }
+          state.categories = state.categories.filter(c => c.id !== id);
+          logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Kategória törölve: ${id}`);
+          saveState();
+          render();
+          toast('Kategória törölve', `A(z) ${id} kategória eltávolítva.`, 'info');
+        } else if (action === 'open-mentor-editor') {
+          activeModal = { type: 'edit-mentor', id: el.dataset.id || null };
+          renderModal();
+        } else if (action === 'toggle-mentor-active') {
+          const m = getUserById(el.dataset.id);
+          if (m) {
+            m.active = !m.active;
+            logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Mentor ${m.active ? 'aktiválva' : 'deaktiválva'}: ${m.name}`);
+            saveState();
+            render();
+          }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'switch-user-select') {
+          const u = getUserById(el.value);
+          if (u) {
+            state.currentUserId = u.id;
+            state.activeView = defaultViewForRole(u.role);
+            saveState();
+            render();
+            toast('Fiókváltás', `Aktív felhasználó: ${u.name}`, 'info');
+          }
+        } else if (action === 'catalog-filter') {
+          state.catalogFilter[el.dataset.field] = el.value;
+          render();
+        } else if (action === 'audit-filter') {
+          state.auditFilter = el.value;
+          render();
+        } else if (action === 'file-select') {
+          const file = el.files && el.files[0];
+          if (file) {
+            const kb = Math.max(1, Math.round(file.size / 1024));
+            tempFileUpload = { name: file.name, size: kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB' };
+            renderModal();
+          }
+        } else if (action === 'toggle-comp-chip') {
+          el.closest('.comp-chip').classList.toggle('selected', el.checked);
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const el = e.target.closest('[data-action="catalog-filter"]');
+        if (el && el.dataset.field === 'search') {
+          state.catalogFilter.search = el.value;
+          const pos = el.selectionStart;
+          render();
+          const newInput = document.querySelector('[data-action="catalog-filter"][data-field="search"]');
+          if (newInput) { newInput.focus(); newInput.setSelectionRange(pos, pos); }
+        }
+      });
+
+      document.addEventListener('submit', (e) => {
+        const form = e.target.closest('form[data-action]');
+        if (!form) return;
+        e.preventDefault();
+        const action = form.dataset.action;
+        const fd = new FormData(form);
+
+        if (action === 'login-form') {
+          const email = String(fd.get('email') || '').trim().toLowerCase();
+          const pass = String(fd.get('pass') || '');
+          const u = state.users.find(x => x.email.toLowerCase() === email && x.pass === pass && x.active);
+          if (!u) {
+            const box = document.getElementById('auth-error-box');
+            box.textContent = 'Hibás e-mail cím vagy jelszó, esetleg inaktív fiók.';
+            box.classList.remove('hidden');
+            return;
+          }
+          state.currentUserId = u.id;
+          state.activeView = defaultViewForRole(u.role);
+          saveState();
+          render();
+          toast('Üdvözlünk!', `Sikeres bejelentkezés: ${u.name}`, 'success');
+        } else if (action === 'register-form') {
+          const name = String(fd.get('name') || '').trim();
+          const email = String(fd.get('email') || '').trim().toLowerCase();
+          const className = String(fd.get('className') || '').trim();
+          const pass = String(fd.get('pass') || '');
+          const box = document.getElementById('auth-error-box');
+          if (state.users.some(u => u.email.toLowerCase() === email)) {
+            box.textContent = 'Ezzel az e-mail címmel már létezik regisztrált fiók!';
+            box.classList.remove('hidden');
+            return;
+          }
+          if (pass.length < 6) {
+            box.textContent = 'A jelszónak legalább 6 karakter hosszúnak kell lennie.';
+            box.classList.remove('hidden');
+            return;
+          }
+          const newUser = {
+            id: 'u-stu-' + Date.now().toString(36),
+            role: 'student', name, email, pass, className,
+            bio: 'Új MISSIONpossible felfedező!', avatarColor: '#06B6D4',
+            budget: 0, totalEarned: 0, totalSpent: 0, active: true,
+            competencies: Object.fromEntries(COMPETENCIES.map(c => [c, 20]))
+          };
+          state.users.push(newUser);
+          state.currentUserId = newUser.id;
+          state.activeView = 'dashboard';
+          logAudit(name, 'USER_REGISTER', `Új diák regisztrált: ${name} (${className})`);
+          saveState();
+          render();
+          toast('Fiók létrehozva!', `Sikeres regisztráció, üdvözlünk ${name}!`, 'success');
+        } else if (action === 'accept-mission') {
+          const user = getCurrentUser();
+          const m = getMissionById(form.dataset.id);
+          if (!user || !m) return;
+          if (getStudentSubmission(user.id, m.id)) return;
+          state.submissions.unshift({
+            id: 'SUB-' + Date.now().toString(36).toUpperCase(),
+            missionId: m.id, studentId: user.id, status: 'in_progress',
+            teamName: String(fd.get('teamName') || '').trim(),
+            teamMembers: String(fd.get('teamMembers') || '').trim(),
+            acceptedAt: nowStr(), submittedAt: null, reviewedAt: null,
+            checkedItems: [], reflection: '', proofUrl: '', fileName: '', fileSize: '',
+            rewardCredited: false, idempotencyKey: null, feedbackHistory: []
+          });
+          saveState();
+          render();
+          toast('Küldetés elvállalva!', `Sikeresen elindítottad: ${m.title}`, 'success');
+        } else if (action === 'submit-mission') {
+          const sub = state.submissions.find(s => s.id === form.dataset.id);
+          if (!sub) return;
+          const m = getMissionById(sub.missionId);
+          const checked = fd.getAll('chk').map(Number);
+          const reflection = String(fd.get('reflection') || '').trim();
+          const errBox = document.getElementById('mission-modal-error');
+          if (checked.length < m.checklist.length) {
+            errBox.textContent = 'A beküldéshez minden teljesítési feltételt ki kell pipálnod!';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          if (reflection.length < 20) {
+            errBox.textContent = 'A megoldás leírása és reflexió legyen legalább 20 karakter!';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          sub.checkedItems = checked;
+          sub.reflection = reflection;
+          sub.proofUrl = String(fd.get('proofUrl') || '').trim();
+          if (tempFileUpload) {
+            sub.fileName = tempFileUpload.name;
+            sub.fileSize = tempFileUpload.size;
+          }
+          sub.status = 'pending_review';
+          sub.submittedAt = nowStr();
+          logAudit(getCurrentUser().name, 'SUBMISSION_SENT', `Teljesítés beküldve: ${m.id} (${m.title})`);
+          activeModal = null;
+          tempFileUpload = null;
+          saveState();
+          render();
+          toast('Teljesítés beküldve!', 'A kijelölt mentor megkapta ellenőrzésre.', 'success');
+        } else if (action === 'save-profile') {
+          const user = getCurrentUser();
+          user.name = String(fd.get('name') || '').trim();
+          user.className = String(fd.get('className') || '').trim();
+          user.avatarColor = String(fd.get('avatarColor') || '#06B6D4');
+          user.bio = String(fd.get('bio') || '').trim();
+          saveState();
+          render();
+          toast('Profil mentve', 'A profiladataid sikeresen frissültek.', 'success');
+        } else if (action === 'mentor-decision') {
+          const decision = e.submitter ? e.submitter.value : 'approved';
+          const note = String(fd.get('note') || '').trim();
+          const sub = state.submissions.find(s => s.id === form.dataset.id);
+          const mentor = getCurrentUser();
+          if (!sub || !mentor) return;
+
+          if (decision === 'returned') {
+            if (note.length < 5) {
+              const err = document.getElementById('mentor-form-error');
+              err.textContent = 'Visszaküldés esetén kötelező megadni a javítási indoklást!';
+              err.classList.remove('hidden');
+              return;
+            }
+            sub.status = 'returned';
+            sub.reviewedAt = nowStr();
+            sub.feedbackHistory.push({ by: mentor.name, at: nowStr(), decision: 'returned', note });
+            logAudit(mentor.name, 'SUBMISSION_RETURNED', `Visszaküldve javításra: ${sub.missionId}`);
+            saveState();
+            render();
+            toast('Visszaküldve', 'A diák értesítést kapott a javítandó pontokról.', 'warning');
+          } else {
+            const res = creditMissionReward(sub.id, mentor, note);
+            if (!res.ok) {
+              toast('Hiba / Védelem', res.error, 'danger');
+            } else {
+              toast('Jóváhagyva & Jóváírva!', `+${res.amount} B jóváírva (${res.idempotencyKey})`, 'success');
+            }
+            render();
+          }
+        } else if (action === 'save-mission') {
+          const id = form.dataset.id;
+          const checklist = String(fd.get('checklist') || '').split('\n').map(s => s.trim()).filter(Boolean);
+          const compsArr = fd.getAll('comp');
+          const competencies = {};
+          (compsArr.length ? compsArr : ['Algoritmikus gondolkodás']).forEach(c => { competencies[c] = 15; });
+
+          const payload = {
+            title: String(fd.get('title') || '').trim(),
+            category: String(fd.get('category')),
+            difficulty: String(fd.get('difficulty')),
+            workMode: String(fd.get('workMode')),
+            budget: Math.max(50, Number(fd.get('budget') || 200)),
+            duration: String(fd.get('duration') || '').trim(),
+            mentorId: String(fd.get('mentorId')),
+            description: String(fd.get('description') || '').trim(),
+            checklist: checklist.length ? checklist : ['Feladat teljesítése'],
+            proofMethod: String(fd.get('proofMethod') || '').trim(),
+            competencies
+          };
+
+          if (id) {
+            const existing = getMissionById(id);
+            if (existing) Object.assign(existing, payload);
+            logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Küldetés módosítva: ${id}`);
+          } else {
+            const nextNum = state.missions.length + 1;
+            const newId = 'MSN-' + String(nextNum).padStart(3, '0');
+            state.missions.unshift({ id: newId, active: true, ...payload });
+            logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Új küldetés létrehozva: ${newId} (${payload.title})`);
+          }
+          activeModal = null;
+          saveState();
+          render();
+          toast('Küldetés mentve', 'A változtatások azonnal megjelentek a rendszerben.', 'success');
+        } else if (action === 'save-category') {
+          const id = form.dataset.id;
+          const code = String(fd.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
+          const payload = {
+            id: id || code,
+            name: String(fd.get('name') || '').trim(),
+            subtitle: String(fd.get('subtitle') || '').trim(),
+            color: String(fd.get('color') || '#06B6D4'),
+            description: String(fd.get('description') || '').trim()
+          };
+          if (id) {
+            const idx = state.categories.findIndex(c => c.id === id);
+            if (idx >= 0) state.categories[idx] = payload;
+          } else {
+            if (!code || state.categories.some(c => c.id === code)) {
+              toast('Hibás kód', 'Ez a kategóriakód már létezik vagy érvénytelen.', 'danger');
+              return;
+            }
+            state.categories.push(payload);
+          }
+          logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Kategória mentve: ${payload.id}`);
+          activeModal = null;
+          saveState();
+          render();
+          toast('Kategória mentve', 'A kategória azonnal elérhető a katalógusban.', 'success');
+        } else if (action === 'save-mentor') {
+          const id = form.dataset.id;
+          const name = String(fd.get('name') || '').trim();
+          const email = String(fd.get('email') || '').trim().toLowerCase();
+          const specialty = String(fd.get('specialty') || '').trim();
+          const pass = String(fd.get('pass') || '');
+
+          if (id) {
+            const m = getUserById(id);
+            if (m) {
+              m.name = name; m.email = email; m.specialty = specialty;
+              if (pass.length >= 6) m.pass = pass;
+            }
+          } else {
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+              const err = document.getElementById('admin-modal-error');
+              err.textContent = 'Ez az e-mail cím már foglalt!';
+              err.classList.remove('hidden');
+              return;
+            }
+            state.users.push({
+              id: 'u-mnt-' + Date.now().toString(36),
+              role: 'mentor', name, email, pass, specialty,
+              avatarColor: '#A855F7', active: true
+            });
+          }
+          logAudit(getCurrentUser().name, 'ADMIN_CHANGE', `Mentoradmin mentve: ${name}`);
+          activeModal = null;
+          saveState();
+          render();
+          toast('Mentoradmin mentve', `${name} azonnal használható a rendszerben.`, 'success');
+        }
+      });
+
+      // Escape gombbal bezárható modálok és mobil menü
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (activeModal) { activeModal = null; tempFileUpload = null; renderModal(); }
+          else if (state.mobileMenuOpen) { state.mobileMenuOpen = false; render(); }
+        }
+      });
+
+      // Indítás
+      render();
+    })();
+  </script>
+</body>
+</html>
